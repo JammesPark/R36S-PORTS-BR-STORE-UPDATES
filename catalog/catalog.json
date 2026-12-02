@@ -2733,6 +2733,28 @@
       "cover_archive": "https://archive.org/download/jedi-outcast/Jedi%20Outcast.png"
     },
     {
+      "id": "kplayer",
+      "name": "KPlayer",
+      "short": "Central multimídia e gerenciador de arquivos para R36S.",
+      "description": "Central multimídia nativa ARM64 com reprodução de músicas, vídeos, rádio online, gerenciador de arquivos, leitor de PDF e extração de arquivos. Desenvolvido por kaiaum01. Pacote oficial, com atualizador próprio.",
+      "category": "ferramentas_de_sistema",
+      "section": "tools",
+      "version": "2.1.9",
+      "cover": "https://r36s-ports-br-covers.james-spanico.workers.dev/covers/kplayer_45980d05.png",
+      "download_url": "https://github.com/kaiaum01/KPlayer/releases/download/v2.1.9/KPlayer-v2.1.9-R36S.zip",
+      "source_page": "https://github.com/kaiaum01/KPlayer/releases/tag/v2.1.9",
+      "added": "2026-12-02",
+      "featured": false,
+      "notes": "Mini-player no sistema inteiro é experimental e altera arquivos do sistema. Mantenha desativado se não precisar desse recurso. Desative a integração antes de remover o KPlayer. O ZIP original contém a pasta compartilhada images e documentação; instalação e remoção pela loja ainda não foram testadas no console.",
+      "author": "kaiaum01",
+      "sha256": "81f7a8449396aabc95a7183879e20f887e151b4de79244a7618d0150935fc9f0",
+      "size_bytes": 18295617,
+      "install_check": [
+        "KPlayer.sh",
+        "kplayer"
+      ]
+    },
+    {
       "id": "l-abbaye-des-morts",
       "name": "L'Abbaye des Morts",
       "short": "Plataforma retrô com exploração e enigmas.",
@@ -4742,6 +4764,10 @@
     {
       "id": "metroidvania",
       "name": "Metroidvania"
+    },
+    {
+      "id": "ferramentas_de_sistema",
+      "name": "Ferramentas de sistema"
     }
   ]
 }
