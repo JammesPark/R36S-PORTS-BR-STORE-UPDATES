@@ -1,6 +1,6 @@
 {
   "catalog_version": 1,
-  "title": "R36SPORTSBR STORE & HUB",
+  "title": "R36S PORTS BR STORE",
   "updated": "2026-12-02",
   "ports": [
     {
@@ -2737,8 +2737,8 @@
       "name": "KPlayer",
       "short": "Central multimídia e gerenciador de arquivos para R36S.",
       "description": "Central multimídia nativa ARM64 com reprodução de músicas, vídeos, rádio online, gerenciador de arquivos, leitor de PDF e extração de arquivos. Desenvolvido por kaiaum01. Pacote oficial, com atualizador próprio.",
-      "category": "ferramentas_de_sistema",
-      "section": "tools",
+      "category": "multimidia",
+      "section": "games",
       "version": "2.1.9",
       "cover": "https://r36s-ports-br-covers.james-spanico.workers.dev/covers/kplayer_45980d05.png",
       "download_url": "https://github.com/kaiaum01/KPlayer/releases/download/v2.1.9/KPlayer-v2.1.9-R36S.zip",
@@ -4766,8 +4766,8 @@
       "name": "Metroidvania"
     },
     {
-      "id": "ferramentas_de_sistema",
-      "name": "Ferramentas de sistema"
+      "id": "multimidia",
+      "name": "Multimídia"
     }
   ]
 }
