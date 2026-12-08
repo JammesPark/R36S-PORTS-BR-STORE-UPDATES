@@ -1,7 +1,7 @@
 {
   "catalog_version": 1,
   "title": "R36S PORTS BR STORE",
-  "updated": "2026-12-02",
+  "updated": "2026-12-08",
   "ports": [
     {
       "id": "action-squad",
@@ -760,15 +760,15 @@
       "section": "games",
       "version": "1.0",
       "cover": "https://r36s-ports-br-covers.james-spanico.workers.dev/covers/brave-dogs-road_e0944f96.png",
-      "download_url": "https://archive.org/download/brave-dogs-road-1795696619/Brave%20Dogs%20Road.7z",
-      "source_page": "https://archive.org/details/brave-dogs-road-1795696619",
+      "download_url": "https://archive.org/download/brave-dogs-road/Brave%20Dogs%20Road.7z",
+      "source_page": "https://archive.org/details/brave-dogs-road",
       "added": "2026-11-26",
       "featured": false,
       "notes": "Port do acervo R36SPORTSBR. Compatibilidade com sistemas operacionais e requisitos de runtime ainda não verificados.",
       "sha256": "5f7a4ae7dd8e89fed4070e6cc744c7e20b4b024baafbfce3e193e2826d1a6fc3",
       "size_bytes": 69563168,
       "md5": "b048e6b97aa53e05608abdfeddaa7ac1",
-      "cover_archive": "https://archive.org/download/brave-dogs-road-1795696619/Brave%20Dogs%20Road.png"
+      "cover_archive": "https://archive.org/download/brave-dogs-road/Brave%20Dogs%20Road.png"
     },
     {
       "id": "brotato-abyssal-terrors",
@@ -1231,15 +1231,15 @@
       "section": "games",
       "version": "1.0",
       "cover": "https://r36s-ports-br-covers.james-spanico.workers.dev/covers/crystalien-conflict-remake_5df506db.png",
-      "download_url": "https://archive.org/download/crystalien-conflict-remake-1795698384/Crystalien%20Conflict%20Remake.7z",
-      "source_page": "https://archive.org/details/crystalien-conflict-remake-1795698384",
+      "download_url": "https://archive.org/download/crystalien-conflict-remake/Crystalien%20Conflict%20Remake.7z",
+      "source_page": "https://archive.org/details/crystalien-conflict-remake",
       "added": "2026-11-26",
       "featured": false,
       "notes": "Port do acervo R36SPORTSBR. Compatibilidade com sistemas operacionais e requisitos de runtime ainda não verificados.",
       "sha256": "5218a45bc544d1d010216664827556a8cde8e9500a49bfb5cf12c120f7eeeef3",
       "size_bytes": 217201723,
       "md5": "bf3bdd83313ff278eba1446781fcaa72",
-      "cover_archive": "https://archive.org/download/crystalien-conflict-remake-1795698384/Crystalien%20Conflict%20Remake.png"
+      "cover_archive": "https://archive.org/download/crystalien-conflict-remake/Crystalien%20Conflict%20Remake.png"
     },
     {
       "id": "cuphead",
@@ -1876,15 +1876,15 @@
       "section": "games",
       "version": "1.0",
       "cover": "https://r36s-ports-br-covers.james-spanico.workers.dev/covers/evoland-legendary-edition_0297b5a4.png",
-      "download_url": "https://archive.org/download/evoland-legendary-edition-1795701683/Evoland%20-%20Legendary%20Edition.7z",
-      "source_page": "https://archive.org/details/evoland-legendary-edition-1795701683",
+      "download_url": "https://archive.org/download/evoland-legendary-edition-1795545127/Evoland%20-%20Legendary%20Edition.7z",
+      "source_page": "https://archive.org/details/evoland-legendary-edition-1795545127",
       "added": "2026-11-26",
       "featured": false,
       "notes": "Port do acervo R36SPORTSBR. Compatibilidade com sistemas operacionais e requisitos de runtime ainda não verificados.",
       "sha256": "c1ba1ca45b7555a856a1bf089c8bbfc4ace05df72dbbd9324238157102468dc9",
       "size_bytes": 426908004,
       "md5": "bf807cd011f6822c2898878ef252bc93",
-      "cover_archive": "https://archive.org/download/evoland-legendary-edition-1795701683/Evoland%20Legendary%20Edition.png"
+      "cover_archive": "https://archive.org/download/evoland-legendary-edition-1795545127/Evoland%20Legendary%20Edition.png"
     },
     {
       "id": "f-zero-pocket",
