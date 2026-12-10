@@ -1,0 +1,90 @@
+name: Validar e adicionar Quake
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/catalog-add-quake-20261210.yml']
+permissions:
+  contents: write
+concurrency:
+  group: catalog-import-20261210
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'JammesPark/R36S-PORTS-BR-STORE-UPDATES' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verificar arquivo e capa do Quake
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, re, datetime, copy
+          from pathlib import Path
+          from urllib.parse import quote, urlsplit
+          from urllib.request import Request, HTTPRedirectHandler, build_opener
+          item="quake.-7z_202612"
+          name="Quake.7z"
+          size=6248802
+          sha="5094d744571a21d737deb53137bc658d091ea8b3b692a56ed8339942c0ac716f"
+          def allowed(u):
+              p=urlsplit(u); h=p.hostname or ""
+              assert p.scheme=="https" and (h=="archive.org" or h.endswith(".archive.org")) and not p.username and not p.password
+          class Redirect(HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  allowed(newurl)
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          opener=build_opener(Redirect())
+          def fetch(u,limit):
+              allowed(u)
+              with opener.open(Request(u,headers={"User-Agent":"R36SPORTSBR catalog audit","Accept-Encoding":"identity"}),timeout=40) as r:
+                  data=r.read(limit+1)
+                  assert len(data)<=limit,"Resposta maior que o limite"
+                  return data
+          def meta(i):
+              return json.loads(fetch("https://archive.org/metadata/"+quote(i,safe=""),4000000))
+          def private(v): return str(v).lower() in ("true","1","yes")
+          d=meta(item); m=d.get("metadata",{})
+          owner=meta("alien-shooter-1795484170").get("metadata",{}).get("uploader")
+          assert owner and m.get("uploader")==owner,"Acervo divergente"
+          assert not any(private(v) for v in (m.get("access-restricted-item"),m.get("is_dark"),d.get("is_dark")))
+          files=[f for f in d.get("files",[]) if f.get("name")==name and f.get("source")=="original" and not private(f.get("private"))]
+          assert len(files)==1,"Quake.7z não encontrado"
+          f=files[0]
+          assert int(f["size"])==size,("Tamanho divergente",f["size"],size)
+          def url(n): return "https://archive.org/download/"+quote(item,safe="")+"/"+quote(n,safe="")
+          data=fetch(url(name),size)
+          assert len(data)==size and data.startswith(bytes.fromhex("377abcaf271c")),"Arquivo 7z inválido"
+          assert hashlib.sha256(data).hexdigest()==sha,"SHA-256 divergente"
+          md5=hashlib.md5(data).hexdigest()
+          assert md5==f.get("md5","").lower(),"MD5 divergente"
+          images=[a for a in d["files"] if a.get("source")=="original" and re.search(r"\.(jpg|jpeg|png|webp)$",a.get("name",""),re.I) and not a["name"].startswith("__") and "/" not in a["name"] and not private(a.get("private"))]
+          preferred=[a for a in images if a["name"].rsplit(".",1)[0].lower()=="quake"]
+          images=preferred or images
+          assert len(images)==1,("Capa ausente ou ambígua",[a["name"] for a in images])
+          art=images[0]; imsize=int(art["size"])
+          assert 0<imsize<=10000000
+          cover=url(art["name"]); image=fetch(cover,imsize)
+          assert len(image)==imsize and hashlib.md5(image).hexdigest()==art.get("md5","").lower()
+          assert image.startswith((b"\xff\xd8\xff",b"\x89PNG\r\n\x1a\n")) or (image.startswith(b"RIFF") and image[8:12]==b"WEBP"),"Capa inválida"
+          path=Path("catalog/catalog.json")
+          old=json.loads(path.read_text(encoding="utf-8")); new=copy.deepcopy(old)
+          assert not any(p["id"]=="quake" or p.get("download_url")==url(name) or p.get("sha256")==sha for p in old["ports"])
+          assert "tiro" in {c["id"] for c in old["categories"]}
+          new["ports"].append(dict(id="quake",name="Quake",short="Jogo de tiro em primeira pessoa.",description="Jogo de tiro em primeira pessoa com exploração de cenários e combate. Confira os requisitos antes de executar no console.",category="tiro",section="games",version="1.0",cover=cover,download_url=url(name),source_page="https://archive.org/details/"+item,added=datetime.date.today().isoformat(),featured=False,notes="Integridade do arquivo verificada. Compatibilidade física e requisitos de arquivos do jogo ainda não confirmados.",sha256=sha,size_bytes=size,md5=md5,cover_archive=cover))
+          assert new["ports"][:-1]==old["ports"]
+          assert len({p["id"] for p in new["ports"]})==len(new["ports"])
+          assert len({p["download_url"] for p in new["ports"]})==len(new["ports"])
+          new["updated"]=datetime.date.today().isoformat()
+          path.write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("Quake validado SHA-256:",sha,"TOTAL:",len(new["ports"]))
+          PY
+      - name: Publicar somente o catálogo
+        run: |
+          set -euo pipefail
+          git diff --check
+          test "$(git diff --name-only)" = 'catalog/catalog.json'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add catalog/catalog.json
+          git commit -m 'catalog: adicionar Quake verificado'
+          git push origin HEAD:main
