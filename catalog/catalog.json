@@ -4435,25 +4435,6 @@
       "sha256": "d35b573d46fd48e7073979043965cb37eb33e390fae247639ac070df16f3de4d"
     },
     {
-      "id": "the-escapists",
-      "name": "The Escapists",
-      "short": "Jogo de estratégia — The Escapists.",
-      "description": "Jogo de estratégia — The Escapists. Port registrado no acervo R36SPORTSBR. Consulte os requisitos e arquivos necessários antes de executar no console.",
-      "category": "estrategia",
-      "section": "games",
-      "version": "1.0",
-      "cover": "https://r36s-ports-br-covers.james-spanico.workers.dev/covers/the-escapists_94610283.png",
-      "download_url": "https://archive.org/download/the-escapists-1795962337/The%20Escapists.7z",
-      "source_page": "https://archive.org/details/the-escapists-1795962337",
-      "size_bytes": 73321772,
-      "md5": "63104c921b5f97d2690a1fc88f3e579d",
-      "sha256": "28fa5a69507eb066d0d80973778ccad49e425f980b3a629eea069637e2815a73",
-      "added": "2026-11-30",
-      "featured": false,
-      "notes": "Upload marcado como verificado pelo gerenciador do acervo; compatibilidade no R36S e requisitos de runtime ainda não confirmados.",
-      "cover_archive": "https://archive.org/download/the-escapists-1795962337/The%20Escapists.png"
-    },
-    {
       "id": "the-simpsons-hit-run",
       "name": "The Simpsons - Hit & Run",
       "short": "Jogo de aventura — The Simpsons - Hit & Run.",
