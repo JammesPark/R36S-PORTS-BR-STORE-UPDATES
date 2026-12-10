@@ -1,19 +1,13 @@
 {
   "channel": "beta",
   "status": "published",
-  "version": "0.6.6-beta",
-  "url": "https://github.com/JammesPark/R36SPORTSBR-STORE-UPDATES/releases/download/v0.6.6-beta/R36SPORTSBR_STORE_0.6.6-beta.zip",
-  "sha256": "64745e9775cf4c3eed554f7d7002668c7c8526e310c6631962e622f0c189732a",
-  "size": 14183713,
-  "notes": "Novidades da R36SPORTSBR STORE 0.6.6-beta:\n\n- Restaurados integralmente os ícones originais da Central de Conteúdo da versão 0.6.3-beta, conforme preferência do usuário, revertendo o redesenho simplificado de 0.6.4-beta que piorou o visual.\n- Mantida a interface de avaliação com triângulos vazados e contadores locais, sem alterar funcionalidades de instalação, catálogos e temas.\n- Protótipo HTML interativo adicionado ao código-fonte em design/ para comparação de grades 3×3, 4×4, lista, e capas retrato (2:3) e paisagem (16:9). Essas opções ainda são apenas demonstração HTML.\n- Preservados os dois Force integrados, temas opcionais do Lira, créditos GPL-3.0, SD1/SD2 e atualização automática.\n\nBaseado no R36S PORT HUB, por Lag do Lira. GPL-3.0.",
-  "source_url": "https://github.com/JammesPark/R36SPORTSBR-STORE-UPDATES/releases/download/v0.6.6-beta/R36SPORTSBR_STORE_0.6.6-beta_CODIGO_FONTE.zip",
-  "source_sha256": "c83b7d6ae0e59a41ea29e47f3ae5ce692c6641fd2860a2c76e4fba1c521293bb",
-  "full_url": "https://github.com/JammesPark/R36SPORTSBR-STORE-UPDATES/releases/download/v0.6.6-beta/R36SPORTSBR_STORE_0.6.6-beta_UPDATE_FULL.zip",
-  "full_sha256": "950eab67be9a47ff555d118028dc48453861c60c2d2e295f3dae10ba9127d35f",
-  "full_size": 14158966,
-  "incremental_url": "https://github.com/JammesPark/R36SPORTSBR-STORE-UPDATES/releases/download/v0.6.6-beta/R36SPORTSBR_STORE_0.6.6-beta_UPDATE.zip",
-  "incremental_sha256": "09a4283b69bdad464235826a5764c6cf47f6614d72bf563b7f6bf26528718f88",
-  "incremental_size": 12182952,
-  "incremental_min_version": "0.6.5",
-  "incremental_max_version": "0.6.5"
+  "version": "0.7.0-beta",
+  "notes": "Surge Edition como tema padrão, Force Nexus Light e Dark integrados, 300 ports no catálogo online, melhorias de desempenho, compatibilidade e segurança. Baseado no R36S PORT HUB, por Lag do Lira. GPL-3.0.",
+  "source_url": "https://github.com/JammesPark/R36S-PORTS-BR-STORE/archive/refs/tags/v0.7.0-beta.zip",
+  "url": "https://github.com/JammesPark/R36S-PORTS-BR-STORE-UPDATES/releases/download/v0.7.0-beta/R36SPORTSBR_STORE_0.7.0-beta.zip",
+  "sha256": "45dd9f8253fed47c9c8da94ae92b7950b8e77a57fa6f26f884af0e72fb3e90de",
+  "size": 20954595,
+  "full_url": "https://github.com/JammesPark/R36S-PORTS-BR-STORE-UPDATES/releases/download/v0.7.0-beta/R36SPORTSBR_STORE_0.7.0-beta_OTA.zip",
+  "full_sha256": "8c0a1410eea1a0d1d658aaab540371d709bfdd3e65fe536bcaa962748ae17549",
+  "full_size": 20948076
 }
