@@ -63,7 +63,8 @@ jobs:
               response=get("https://archive.org/advancedsearch.php?"+params)["response"]
               docs.update(x["identifier"] for x in response["docs"])
               if len(docs)>=response["numFound"] or not response["docs"]: break
-          selected=(docs-known)|{t[-1] for t in targets}
+          selected=docs|{t[-1] for t in targets}
+          print("Itens do acervo:",len(docs),flush=True)
           def load(i):
               try:
                   d=meta(i); m=d.get("metadata",{})
@@ -89,9 +90,14 @@ jobs:
                   if not d: continue
                   for f in d.get("files",[]):
                       n=f.get("name","")
-                      if normalized(n)==normalized(filename) and int(f.get("size") or 0)==size and f.get("source")=="original" and not private(f.get("private")) and "/" not in n:
+                      title=str(d.get("metadata",{}).get("title",""))
+                      context=normalized(i+" "+title+" "+n)
+                      candidate=("underground" in context or "nfsu" in context or normalized(filename)==normalized(n))
+                      if candidate and re.search(r"\.7z$",n,re.I):
+                          print("CANDIDATO:",json.dumps({"item":i,"title":title,"file":n,"size":f.get("size"),"source":f.get("source"),"private":f.get("private")},ensure_ascii=False),flush=True)
+                      if candidate and re.search(r"\.7z$",n,re.I) and int(f.get("size") or 0)==size and f.get("source")=="original" and not private(f.get("private")) and "/" not in n:
                           matches.append((i,d,f))
-              assert len(matches)==1,(name,"upload novo ausente ou ambíguo",len(matches))
+              assert len(matches)==1,(name,"nenhum arquivo público com tamanho exato, ou mais de um candidato",len(matches))
               i,d,f=matches[0]
               md5=f.get("md5","").lower()
               assert re.fullmatch("[a-f0-9]{32}",md5)
