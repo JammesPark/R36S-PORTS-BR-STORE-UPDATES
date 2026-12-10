@@ -1,0 +1,74 @@
+name: Conferir jogos reenviados no Archive
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/catalog-recheck-20261210.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Conferir presença e metadados, sem alterar catálogo
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures as cf, json,re,time,unicodedata
+          from pathlib import Path
+          from urllib.parse import quote,urlencode,unquote
+          from urllib.request import Request,urlopen
+          original=json.loads(Path('catalog/catalog.json').read_text())
+          def get(url):
+              for i in range(3):
+                  try:
+                      with urlopen(Request(url,headers={'User-Agent':'R36SPORTSBR catalog metadata audit'}),timeout=25) as response:
+                          return json.load(response)
+                  except Exception:
+                      if i==2: raise
+                      time.sleep(i+1)
+          known_ids=set()
+          for row in original['ports']:
+              a=re.match(r'https://archive\.org/(?:details|download)/([^/?]+)',row.get('source_page',''))
+              if a: known_ids.add(unquote(a.group(1)))
+          anchors=['action-squad-1795482224','alice-in-clicheland-1795483869','alien-shooter-1795484170']
+          uploaders=[get('https://archive.org/metadata/'+x).get('metadata',{}).get('uploader') for x in anchors]
+          assert all(isinstance(x,str) and x for x in uploaders) and len(set(uploaders))==1,'Acervo não identificado'
+          uploader=uploaders[0]
+          docs={}
+          total=None
+          for page in range(1,21):
+              query=urlencode([('q','uploader:"'+uploader.replace('"','')+'"'),('fl[]','identifier'),('fl[]','title'),('sort[]','identifier asc'),('rows','100'),('page',str(page)),('output','json')])
+              response=get('https://archive.org/advancedsearch.php?'+query)['response']
+              if total is None: total=response['numFound']
+              for row in response['docs']: docs[row['identifier']]=row
+              if len(docs)>=total or not response['docs']: break
+          assert len(docs)==total and len(known_ids & docs.keys())>=10,'Inventário incompleto'
+          print('INVENTARIO:',total,'itens; conhecidos:',len(known_ids & docs.keys()),flush=True)
+          def load(ident):
+              try:
+                  data=get('https://archive.org/metadata/'+quote(ident,safe=''))
+                  meta=data.get('metadata',{})
+                  if meta.get('uploader')!=uploader or str(meta.get('access-restricted-item','')).lower() in ('true','1','yes') or data.get('is_dark') or str(meta.get('is_dark','')).lower() in ('true','1','yes'):
+                      return ident,None
+                  return ident,data
+              except Exception as exc:
+                  print('METADADOS INDISPONIVEIS:',ident,type(exc).__name__,flush=True)
+                  return ident,None
+          def norm(s):
+              return re.sub(r'[^a-z0-9]+','',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower())
+          targets=['Aestheta','Farming Simulator 14','The Escapists','Star Wars Jedi Knight - Jedi Academy','God Of War Betrayal','Shadow of the Colossus']
+          selected=set(docs)-known_ids
+          selected.update(['the-escapists-1795962337'])
+          for ident,row in docs.items():
+              if any(norm(t) in norm(ident+' '+str(row.get('title',''))) for t in targets): selected.add(ident)
+          with cf.ThreadPoolExecutor(max_workers=6) as pool:
+              for ident,data in pool.map(load,sorted(selected)):
+                  if not data: continue
+                  meta=data.get('metadata',{})
+                  files=[{k:e.get(k) for k in ('name','size','md5','sha256','source','private') if k in e} for e in data.get('files',[]) if re.search(r'\.(7z|zip|rar|png|jpe?g|webp)$',e.get('name',''),re.I) and e.get('source')=='original']
+                  print('ITEM:',json.dumps({'id':ident,'title':meta.get('title'),'files':files},ensure_ascii=False),flush=True)
+          print('ESCAPISTS_IN_INVENTORY:', 'the-escapists-1795962337' in docs)
+          PY
