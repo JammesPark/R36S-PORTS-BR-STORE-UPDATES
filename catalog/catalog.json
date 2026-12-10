@@ -5687,6 +5687,25 @@
       "size_bytes": 481414211,
       "md5": "2899bccc507d6962cdf7d47d104aa8ef",
       "cover_archive": "https://archive.org/download/yu-gi-oh-power-of-chaos/Yu-Gi-Oh%21%20Power%20of%20Chaos.jpg"
+    },
+    {
+      "id": "quake",
+      "name": "Quake",
+      "short": "Jogo de tiro em primeira pessoa.",
+      "description": "Jogo de tiro em primeira pessoa com exploração de cenários e combate. Confira os requisitos antes de executar no console.",
+      "category": "tiro",
+      "section": "games",
+      "version": "1.0",
+      "cover": "https://archive.org/download/quake.-7z_202612/Quake.png",
+      "download_url": "https://archive.org/download/quake.-7z_202612/Quake.7z",
+      "source_page": "https://archive.org/details/quake.-7z_202612",
+      "added": "2026-12-10",
+      "featured": false,
+      "notes": "Integridade do arquivo verificada. Compatibilidade física e requisitos de arquivos do jogo ainda não confirmados.",
+      "sha256": "5094d744571a21d737deb53137bc658d091ea8b3b692a56ed8339942c0ac716f",
+      "size_bytes": 6248802,
+      "md5": "5d932bc834779dc6b90f420f1ff4058a",
+      "cover_archive": "https://archive.org/download/quake.-7z_202612/Quake.png"
     }
   ],
   "categories": [
