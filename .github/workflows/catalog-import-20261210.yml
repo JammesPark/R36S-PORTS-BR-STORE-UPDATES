@@ -1,0 +1,156 @@
+name: Importar catálogo verificado (2026-12-10)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/catalog-import-20261210.yml']
+permissions:
+  contents: write
+concurrency:
+  group: catalog-import-20261210
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'JammesPark/R36S-PORTS-BR-STORE-UPDATES' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validar arquivos do acervo e preparar catálogo
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures as cf, copy, json, re, time, unicodedata
+          from pathlib import Path
+          from urllib.parse import quote, urlencode, unquote, urlsplit
+          from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
+          from collections import defaultdict
+          p=Path('catalog/catalog.json')
+          original=json.loads(p.read_text(encoding='utf-8'))
+          assert len(original['ports'])==250
+          candidates=json.loads("[{\"filename\":\"DANDARA.7z\",\"sha256\":\"17bfbc42b4dee81544414d3f94bd7e01b047e9ad595882d631f9980405209ff1\",\"category\":\"metroidvania\"},{\"filename\":\"Daytona USA Arcade.7z\",\"sha256\":\"c04c037377a66f8905f0bbf7f5a30aee132413d32f335787051af872dea67972\",\"category\":\"corrida\"},{\"filename\":\"DOA Dimensions.7z\",\"sha256\":\"bf86f69d31a9a7a4ad644a684d04c2f8ab8f7bad773bce664e8739a809b616c3\",\"category\":\"luta\"},{\"filename\":\"Dragon Ball Fusions.7z\",\"sha256\":\"6abb9c00b9a3047f3b02633c851dd230c89382e22f6d70c365395b24147aa6f5\",\"category\":\"rpg\"},{\"filename\":\"Dragon Ball Z Budokai Tenkaichi 3 Dublado.7z\",\"sha256\":\"6c123ea8a0630b8298ee8114835c1388067cef5bcc3014d220416de062dac340\",\"category\":\"luta\"},{\"filename\":\"Dragon Ball Z Budokai Tenkaichi 4 Dublado.7z\",\"sha256\":\"e6146ad2e1d071435cb1c24c1dc25acbbaf086897cd815693c61ecfc081a9ff8\",\"category\":\"luta\"},{\"filename\":\"DuckTales - Remastered.7z\",\"sha256\":\"c3fdbbb27a5380c7f4ff0374417ab34be462e473d97d559b144be5761a1cd0d4\",\"category\":\"plataforma\"},{\"filename\":\"FastFive.7z\",\"sha256\":\"2572c9b26ca920b72524150ca76033340118973a01f74e7395165c139b30399f\",\"category\":\"corrida\"},{\"filename\":\"FC 26.7z\",\"sha256\":\"97e51dbfac6259034ff8d6212bc3d70db734226ef9ddd216979a93e4440378a1\",\"category\":\"arcade\"},{\"filename\":\"Gangstar Miami Vindication.7z\",\"sha256\":\"bda0f9be005ce38abe390b9bca27ca4febdbeda55b5a70ae7044b639bbb51d9c\",\"category\":\"acao\"},{\"filename\":\"Gangstar Rio.7z\",\"sha256\":\"6d4f3ab7441196058b5478d6e028b62fc88a996ac3efd16569c54ad1a8f0be97\",\"category\":\"acao\"},{\"filename\":\"Ganstar Vegas.7z\",\"sha256\":\"62693bee261edb6d9a2ed940e7c8d8df18cf1c6a1beb01afdc0a7d0d8f3d7639\",\"category\":\"acao\"},{\"filename\":\"God Of War Betrayal.7z\",\"sha256\":\"589d2d607b604096e0862850744eae968391fb79cff5b757cfd2442860a8ae37\",\"category\":\"acao\"},{\"filename\":\"GoldenEye 007.7z\",\"sha256\":\"85bfdf42c40a093717dd28e4104419cbba6068ff837ae221b31209caab480c1e\",\"category\":\"tiro\"},{\"filename\":\"Grand Theft Auto 3.7z\",\"sha256\":\"04f94e43514f88e34a0fca3200081362799c28e6e17670fde79ef6780a6a1016\",\"category\":\"acao\"},{\"filename\":\"Grand Theft Auto Chinatown Wars.7z\",\"sha256\":\"d83806fbd3b7c0e7cd9e3ccb22263b651dcb0723572ebfdba1485aead93b8f2c\",\"category\":\"acao\"},{\"filename\":\"Grand Theft Auto Liberty City Stories.7z\",\"sha256\":\"b3d844606db3ef68d08489fdc4059fa422baf95a893bc88235ac7c4a65f111a6\",\"category\":\"acao\"},{\"filename\":\"Grand Theft Auto San Andreas.7z\",\"sha256\":\"b5ada421eea465224350daa3bb6c0ff1e4cef322547d7ddd50586717fef9502a\",\"category\":\"acao\"},{\"filename\":\"Grand Theft Auto Vice City.7z\",\"sha256\":\"77566b0d141cb631ebbfb7b0d7190b8ab677e2ff5323a7fdf3b863414e7673be\",\"category\":\"acao\"},{\"filename\":\"Hollow Knight.7z\",\"sha256\":\"5ccbaf7cd7e71e295577b16f7e427640aa59bc2e5daceb7b510c156521f0896f\",\"category\":\"metroidvania\"},{\"filename\":\"Minecraft - Bedrock Edition.7z\",\"sha256\":\"9f0af0ee7ae8b6f3ac7d297cf9fcbfe71abbe5b642eb8bb9743cb09da4712868\",\"category\":\"aventura\"},{\"filename\":\"Modern Combat 4.7z\",\"sha256\":\"8fb16a263463c02ff6cd1075e4cbc122e2f21949b639894d95a67fbd790eaf2e\",\"category\":\"tiro\"},{\"filename\":\"Monster Hunter 3.7z\",\"sha256\":\"753a6872c1ac4e8ff0bf3dd1f23772d97efbe2baacea304d39f706ea9512cb57\",\"category\":\"rpg\"},{\"filename\":\"Need for Speed Hot Pursuit 2.7z\",\"sha256\":\"31c412c17916ba49f83de1707cea05ee086ea4ec868fdce40b5a2d727bd0f97b\",\"category\":\"corrida\"},{\"filename\":\"Neon Shadow.7z\",\"sha256\":\"591a5101c1f0e872870c9e6ad58bfff2faeb3ef43ed6122d3a1e240d8595284e\",\"category\":\"tiro\"},{\"filename\":\"Oddworld Strangers Wrath.7z\",\"sha256\":\"76394bc0340072bfe840293c76f2aabc672249a19fc9514c4c78642ce40b0234\",\"category\":\"acao\"},{\"filename\":\"Paper Mario.7z\",\"sha256\":\"f8e2b223617fff4c005cea88e260b1b40e3f9db75643e3e246c6b108f0701e41\",\"category\":\"rpg\"},{\"filename\":\"Pokemon Anil.7z\",\"sha256\":\"fd9bdabd4d70f2ca1077c31e8a6f15fed531e185cd72aa2495d967b87d920382\",\"category\":\"rpg\"},{\"filename\":\"Pokemon Gadir.7z\",\"sha256\":\"1c5b7ca63e56ebd258040e1784948e537718d1605379e0a08a411fc19b466df9\",\"category\":\"rpg\"},{\"filename\":\"Pokemon La Frontera Digital.7z\",\"sha256\":\"b0bb99ffe305c7e99c98af7a5c8d348824de4e130222643451719f122662877f\",\"category\":\"rpg\"},{\"filename\":\"Pokemon Opalo.7z\",\"sha256\":\"760e7dacc68988ecc34da371e7eb063a0abb3254f2db0f767a54425fc851ead8\",\"category\":\"rpg\"},{\"filename\":\"Red Dead Revolver.7z\",\"sha256\":\"cfacd2339d7e370dabb577e0d6384a5733cc6878d9a85e229f28303ae11ada2c\",\"category\":\"acao\"},{\"filename\":\"Resident Evil 4.7z\",\"sha256\":\"f99f5ea5e364c25beeaee85c623cce22a167939ca09438982d576c26b0af5ab9\",\"category\":\"terror\"},{\"filename\":\"Ridge Racer Slipstream.7z\",\"sha256\":\"5274b61229f6bd0dc9f5ca7484b7b05539481410df70573012fd564852c02a1e\",\"category\":\"corrida\"},{\"filename\":\"Shadow Gun.7z\",\"sha256\":\"a3cf43fda3ca54a57ba24feaefa93b815215819883172953d8d9dc41d88ecad1\",\"category\":\"tiro\"},{\"filename\":\"Shadow of the Colossus.7z\",\"sha256\":\"c33e05a934667463581e7720baac6dff57dbd15bf4c4d8e935d9015e77cde6e7\",\"category\":\"aventura\"},{\"filename\":\"Silent Hill 2.7z\",\"sha256\":\"aaadc6cd697bbe497c85cab02407134368ec4f86b65e16c23fde3e89f6cbd9ca\",\"category\":\"terror\"},{\"filename\":\"SONIC 4 EP1.7z\",\"sha256\":\"cdea0a3d5108e7f3367d728660eda6934ba47e88ac45bfb481b8e0c173656198\",\"category\":\"plataforma\"},{\"filename\":\"Strikers Charged.7z\",\"sha256\":\"daedc77a0cf2bc41e34f852229a7d1fde4693e9ff6de86484f54e00b7539a9c3\",\"category\":\"arcade\"},{\"filename\":\"Super Mario Galaxy PT_BR.7z\",\"sha256\":\"54b9280901ba349e40a135b84faa28dc3d43f897c275eb4f0b8f7b4d652733ed\",\"category\":\"plataforma\"},{\"filename\":\"Super Smash Bros. Melee.7z\",\"sha256\":\"8e414fc17492472f32a8551af9d402d100dd65ceb6968b38dbbdcce9ddc82b7a\",\"category\":\"luta\"},{\"filename\":\"Swamp Attack 2.7z\",\"sha256\":\"56762241f27441611b6a740d990bc5718dd83d5a0f824832a102a5a29a8dc24b\",\"category\":\"tiro\"},{\"filename\":\"The Legend of Zelda - A Link Between Worlds.7z\",\"sha256\":\"6850e3963c33164cf6e6bc65b4f1350452e17e3560060be36c418beabc385e7e\",\"category\":\"aventura\"},{\"filename\":\"The Room.7z\",\"sha256\":\"78ae1676b8d99c21d71a0ae13a50b1b14979b98588625e793351091f9935103c\",\"category\":\"puzzle\"},{\"filename\":\"Trial-Xtreme-3.7z\",\"sha256\":\"f18e018bf4e89bcbf980d89e98d98a40569e2abc74a9cda82da8a66e78119123\",\"category\":\"corrida\"},{\"filename\":\"Unkilled Zombie.7z\",\"sha256\":\"bd39d6837db9730cd4aa231d29962bdf0cb4b7960d51e66bab3956cce1363178\",\"category\":\"tiro\"},{\"filename\":\"Vampire Survivors.7z\",\"sha256\":\"eea139ee62d295453fb1d0c334364866cacdca38447b1db6c303edab46aaa153\",\"category\":\"arcade\"},{\"filename\":\"Wall Of Insanity 2.7z\",\"sha256\":\"3bfa93806f608565a1e9750deff50f53d776fdb05382da38069aab2d80a13fcb\",\"category\":\"terror\"},{\"filename\":\"Wall Of Insanity.7z\",\"sha256\":\"0405b5ae268436df9ce41b884e4fb8979f254391732086e9ce7bd9d20bc17428\",\"category\":\"terror\"},{\"filename\":\"Gran Turismo 4.7z\",\"sha256\":\"feed5bed6854e3bc0f8b83c05a7a186e3720b2d5c5616bbd7d13062fb1856d8b\",\"category\":\"corrida\"},{\"filename\":\"Wario Land - Shake It!.7z\",\"sha256\":\"14d266c2767278b802fa98149c2090fac401ccf4de6d377c763fe0246d23be88\",\"category\":\"plataforma\"},{\"filename\":\"Yu-Gi-Oh! Power of Chaos.7z\",\"sha256\":\"8e1d7ee97589c86edbc6156661c326ba7b9cd0199ecf66697867ee7724321a05\",\"category\":\"estrategia\"}]")
+          withheld={'aestheta','farming-simulator-14','star-wars-jedi-knight-jedi-academy'}
+          def slug(s):
+              s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()
+              return re.sub(r'[^a-z0-9]+','-',s).strip('-')
+          def norm(s):
+              return unicodedata.normalize('NFC',s).casefold()
+          def get(url):
+              for i in range(3):
+                  try:
+                      with urlopen(Request(url,headers={'User-Agent':'R36SPORTSBR catalog metadata audit'}),timeout=25) as response:
+                          return json.load(response)
+                  except Exception:
+                      if i==2: raise
+                      time.sleep(i+1)
+          known_ids=set()
+          for row in original['ports']:
+              a=re.match(r'https://archive\.org/(?:details|download)/([^/?]+)',row.get('source_page',''))
+              if a: known_ids.add(unquote(a.group(1)))
+          anchors=['action-squad-1795482224','alice-in-clicheland-1795483869','alien-shooter-1795484170']
+          uploaders=[get('https://archive.org/metadata/'+x).get('metadata',{}).get('uploader') for x in anchors]
+          assert all(isinstance(x,str) and x for x in uploaders) and len(set(uploaders))==1,'Acervo não identificado'
+          uploader=uploaders[0]
+          docs={}
+          total=None
+          for page in range(1,21):
+              query=urlencode([('q','uploader:"'+uploader.replace('"','')+'"'),('fl[]','identifier'),('fl[]','title'),('sort[]','identifier asc'),('rows','100'),('page',str(page)),('output','json')])
+              response=get('https://archive.org/advancedsearch.php?'+query)['response']
+              if total is None: total=response['numFound']
+              for row in response['docs']: docs[row['identifier']]=row
+              if len(docs)>=total or not response['docs']: break
+          assert len(docs)==total and len(known_ids & docs.keys())>=10,'Inventário incompleto'
+          print('INVENTARIO:',total,'itens; conhecidos:',len(known_ids & docs.keys()),flush=True)
+          def load(ident):
+              try:
+                  data=get('https://archive.org/metadata/'+quote(ident,safe=''))
+                  meta=data.get('metadata',{})
+                  if meta.get('uploader')!=uploader or str(meta.get('access-restricted-item','')).lower() in ('true','1','yes') or data.get('is_dark') or str(meta.get('is_dark','')).lower() in ('true','1','yes'):
+                      return ident,None
+                  return ident,data
+              except Exception as exc:
+                  print('METADADOS INDISPONIVEIS:',ident,type(exc).__name__,flush=True)
+                  return ident,None
+          # O inventário inteiro de itens ainda não vinculados é consultado, sem baixar jogos.
+          matches=defaultdict(list)
+          aliases={norm(c['filename']):c['filename'] for c in candidates}
+          aliases[norm('Wario Land - Shake It.7z')]='Wario Land - Shake It!.7z'
+          aliases[norm('Yu-Gi-Oh Power of Chaos.7z')]='Yu-Gi-Oh! Power of Chaos.7z'
+          with cf.ThreadPoolExecutor(max_workers=6) as pool:
+              for ident,data in pool.map(load,sorted(set(docs)-known_ids)):
+                  if not data: continue
+                  for entry in data.get('files',[]):
+                      name=entry.get('name','')
+                      target=aliases.get(norm(name))
+                      if target and '/' not in name and '\\' not in name and str(entry.get('private','')).lower() not in ('true','1','yes'):
+                          matches[target].append((ident,entry,data))
+          def url(ident,name):
+              return 'https://archive.org/download/'+quote(ident,safe='')+'/'+quote(name,safe='')
+          class HeadRedirect(HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  host=urlsplit(newurl).hostname or ''
+                  if urlsplit(newurl).scheme!='https' or not (host=='archive.org' or host.endswith('.archive.org')):
+                      raise ValueError('unexpected redirect')
+                  return Request(newurl,headers={'User-Agent':'R36SPORTSBR catalog metadata audit'},method='HEAD')
+          opener=build_opener(HeadRedirect())
+          def head(address,expected=None):
+              for i in range(2):
+                  try:
+                      with opener.open(Request(address,headers={'User-Agent':'R36SPORTSBR catalog metadata audit'},method='HEAD'),timeout=20) as res:
+                          length=res.headers.get('Content-Length')
+                          return 200<=res.status<300 and (expected is None or length is None or int(length)==expected)
+                  except Exception:
+                      if i==0: time.sleep(1)
+              return False
+          ids={x['id'] for x in original['ports']}
+          hashes={x.get('sha256') for x in original['ports']}
+          categories={x['id'] for x in original['categories']}
+          def prepare(c):
+              filename=c['filename']
+              found=matches.get(filename,[])
+              if len(found)!=1: return None,filename+': '+('não localizado' if not found else 'upload ambíguo')
+              ident,entry,data=found[0]
+              md5=str(entry.get('md5','')).lower()
+              try: size=int(entry['size'])
+              except (ValueError,KeyError,TypeError): return None,filename+': tamanho ausente'
+              if size<=0 or not re.fullmatch(r'[a-f0-9]{32}',md5): return None,filename+': MD5/tamanho inválido'
+              remote_hash=str(entry.get('sha256','')).lower()
+              if remote_hash and remote_hash!=c['sha256']: return None,filename+': SHA-256 divergente'
+              name=filename[:-3]
+              sid=slug(name)
+              if sid in withheld or sid in ids or c['sha256'] in hashes or c['category'] not in categories: return None,filename+': ID/hash/categoria bloqueado'
+              images=[x for x in data.get('files',[]) if x.get('source')=='original' and re.search(r'\.(png|jpe?g|webp)$',x.get('name',''),re.I) and '/' not in x.get('name','') and str(x.get('private','')).lower() not in ('true','1','yes') and not x.get('name','').startswith('__')]
+              preferred=[x for x in images if slug(x['name'].rsplit('.',1)[0]) in {slug(name),slug(entry['name'][:-3])}]
+              covers=preferred or images
+              if len(covers)!=1: return None,filename+': capa ausente ou ambígua'
+              download=url(ident,entry['name']); cover=url(ident,covers[0]['name'])
+              if not head(download,size): return None,filename+': download HEAD indisponível ou tamanho divergente'
+              if not head(cover): return None,filename+': capa HEAD indisponível'
+              row={'id':sid,'name':name,'short':'Jogo do acervo R36SPORTSBR.','description':'Jogo do acervo R36SPORTSBR. Consulte os requisitos e arquivos necessários antes de executar no console.','category':c['category'],'section':'games','version':'1.0','cover':cover,'download_url':download,'source_page':'https://archive.org/details/'+quote(ident,safe=''),'added':'2026-12-10','featured':False,'notes':'Metadados e disponibilidade verificados no Internet Archive; SHA-256 fornecido pelo mantenedor. Compatibilidade e requisitos de runtime ainda não testados.','sha256':c['sha256'],'size_bytes':size,'md5':md5,'cover_archive':cover}
+              return row,None
+          added=[]; pending=[]
+          with cf.ThreadPoolExecutor(max_workers=6) as pool:
+              for row,error in pool.map(prepare,candidates):
+                  if error: pending.append(error); print('PENDENTE:',error,flush=True)
+                  else: added.append(row); print('VALIDADO:',row['id'],row['size_bytes'],flush=True)
+          result=copy.deepcopy(original)
+          result['ports'].extend(added)
+          result['updated']='2026-12-10'
+          assert result['ports'][:250]==original['ports']
+          assert len({x['id'] for x in result['ports']})==len(result['ports'])
+          assert len({x['download_url'] for x in result['ports']})==len(result['ports'])
+          assert all(re.fullmatch(r'[a-f0-9]{64}',x.get('sha256','')) and x['id'] not in withheld for x in result['ports'])
+          print('RESULTADO:',json.dumps({'antes':250,'adicionados':len(added),'total':len(result['ports']),'pendentes':pending},ensure_ascii=False),flush=True)
+          if not added: raise SystemExit('Nenhum item validado; catálogo preservado.')
+          p.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          PY
+      - name: Publicar somente catalog.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --check
+          test "$(git diff --name-only)" = 'catalog/catalog.json'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add catalog/catalog.json
+          git commit -m 'catalog: adicionar uploads validados com SHA-256'
+          git push origin HEAD:main
