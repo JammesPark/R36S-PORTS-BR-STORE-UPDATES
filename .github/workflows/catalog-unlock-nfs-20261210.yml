@@ -12,86 +12,106 @@ jobs:
   validate:
     if: github.repository == 'JammesPark/R36S-PORTS-BR-STORE-UPDATES' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
-      - name: Verificar integralmente os dois arquivos e capas
+      - name: Conferir uploads e hashes fornecidos pelo mantenedor
         shell: bash
         run: |
-          set -euo pipefail
           python3 - <<'PY'
-          import copy, datetime, hashlib, json
+          import copy, datetime, json, re, concurrent.futures
           from pathlib import Path
-          from urllib.parse import quote, urlsplit
+          from urllib.parse import quote, urlencode, urlsplit, unquote
           from urllib.request import Request, HTTPRedirectHandler, build_opener
           targets=[
-            ("need-for-speed-underground","Need for Speed Underground","need-for-speed-underground_202612","Need For Speed Underground - Legendado PT-BR.7z","Need For Speed Underground.jpg",904507490,"45991565bf182852dd051cc6474367aa","8cc777b8b7906de153d09727a224485a"),
-            ("need-for-speed-underground-2","Need for Speed Underground 2","need-for-speed-underground-2.7z_202612","Need For Speed Underground 2.7z","Need For Speed Underground 2.jpg",1156714574,"f80ad73e7b2b153887779729ade3cc69","35d51a1a4b7b7cb9f38e812523b62391")
+            ("need-for-speed-underground","Need for Speed Underground","Need for Speed Undergroud.7z",904509026,"02595f35b139aa9eb2ea6c0094d1eeb8f7a2d3829e747dd5056118d2190438d6","need-for-speed-underground_202612"),
+            ("need-for-speed-underground-2","Need for Speed Underground 2","Need for Speed Undergroud 2.7z",1156697932,"5cb5d4e7aee1c0eb860e0fd2e8fe76f2cfe080e2f30ce439fa3f4498a44a2dc5","need-for-speed-underground-2.7z_202612")
           ]
-          def check_url(u):
-              p=urlsplit(u); h=p.hostname or ""
+          def allowed(url):
+              p=urlsplit(url); h=p.hostname or ""
               assert p.scheme=="https" and (h=="archive.org" or h.endswith(".archive.org")) and not p.username and not p.password
           class SafeRedirect(HTTPRedirectHandler):
               def redirect_request(self,req,fp,code,msg,headers,newurl):
-                  check_url(newurl)
-                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+                  allowed(newurl)
+                  return Request(newurl,headers=dict(req.header_items()),method=req.get_method())
           op=build_opener(SafeRedirect())
-          def get(u):
-              check_url(u)
-              return op.open(Request(u,headers={"User-Agent":"R36SPORTSBR integrity audit","Accept-Encoding":"identity"}),timeout=90)
-          def meta(i):
-              with get("https://archive.org/metadata/"+quote(i,safe="")) as r:
-                  return json.loads(r.read(8*1024*1024))
+          def request(url,method="GET"):
+              allowed(url)
+              return op.open(Request(url,headers={"User-Agent":"R36SPORTSBR catalog metadata audit","Accept-Encoding":"identity"},method=method),timeout=25)
+          def get(url):
+              with request(url) as r:
+                  return json.load(r)
+          def meta(i): return get("https://archive.org/metadata/"+quote(i,safe=""))
           def private(v): return str(v).lower() in ("true","1","yes")
-          owners=[meta(i)["metadata"].get("uploader") for i in ("action-squad-1795482224","alice-in-clicheland-1795483869","alien-shooter-1795484170")]
-          assert all(owners) and len(set(owners))==1
+          anchors=["action-squad-1795482224","alice-in-clicheland-1795483869","alien-shooter-1795484170"]
+          owners=[meta(i)["metadata"].get("uploader") for i in anchors]
+          assert all(owners) and len(set(owners))==1,"Acervo não identificado"
+          owner=owners[0]
           path=Path("catalog/catalog.json")
-          old=json.loads(path.read_text(encoding="utf-8"))
-          new=copy.deepcopy(old)
+          old=json.loads(path.read_text(encoding="utf-8")); new=copy.deepcopy(old)
           assert "corrida" in {c["id"] for c in old["categories"]}
-          ids={p["id"] for p in old["ports"]}; hashes={p.get("sha256") for p in old["ports"]}
-          def entry(d,n):
-              a=[f for f in d["files"] if f.get("name")==n and f.get("source")=="original" and not private(f.get("private"))]
-              assert len(a)==1,n
-              return a[0]
-          def digest(url,size,md5,magic):
-              a=hashlib.sha256(); b=hashlib.md5(); n=0
-              with get(url) as r:
-                  assert r.status==200
+          ids={p["id"] for p in old["ports"]}
+          known=set()
+          for p in old["ports"]:
+              m=re.match(r"https://archive\.org/(?:details|download)/([^/?]+)",p.get("source_page",""))
+              if m: known.add(unquote(m.group(1)))
+          # Search the uploader inventory; include the previous identifiers even
+          # if Archive search has not yet indexed the replacement.
+          docs=set()
+          for page in range(1,21):
+              params=urlencode([("q",'uploader:"'+owner.replace('"','')+'"'),("fl[]","identifier"),("sort[]","identifier asc"),("rows","100"),("page",str(page)),("output","json")])
+              response=get("https://archive.org/advancedsearch.php?"+params)["response"]
+              docs.update(x["identifier"] for x in response["docs"])
+              if len(docs)>=response["numFound"] or not response["docs"]: break
+          selected=(docs-known)|{t[-1] for t in targets}
+          def load(i):
+              try:
+                  d=meta(i); m=d.get("metadata",{})
+                  if m.get("uploader")!=owner or any(private(x) for x in (m.get("access-restricted-item"),m.get("is_dark"),d.get("is_dark"))): return i,None
+                  return i,d
+              except Exception as e:
+                  print("Metadados indisponíveis:",i,type(e).__name__,flush=True)
+                  return i,None
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              inventory=list(pool.map(load,sorted(selected)))
+          def normalized(s): return re.sub(r"[^a-z0-9]","",s.lower()).replace("undergroud","underground")
+          def url(i,f): return "https://archive.org/download/"+quote(i,safe="")+"/"+quote(f,safe="")
+          def head(u,size):
+              with request(u,"HEAD") as r:
+                  assert 200<=r.status<300
                   length=r.headers.get("Content-Length")
-                  assert length is None or int(length)==size
-                  first=r.read(len(magic)); assert first==magic
-                  a.update(first); b.update(first); n=len(first)
-                  while True:
-                      chunk=r.read(1024*1024)
-                      if not chunk: break
-                      n+=len(chunk); assert n<=size
-                      a.update(chunk); b.update(chunk)
-              assert n==size and b.hexdigest()==md5
-              return a.hexdigest()
-          for sid,name,i,filename,cover,size,md5,cm in targets:
-              assert sid not in ids
-              d=meta(i); m=d["metadata"]
-              assert m.get("uploader")==owners[0]
-              assert not any(private(x) for x in (m.get("access-restricted-item"),m.get("is_dark"),d.get("is_dark")))
-              f=entry(d,filename); art=entry(d,cover)
-              assert int(f["size"])==size and f["md5"].lower()==md5
-              assert 0<int(art["size"])<=5*1024*1024 and art["md5"].lower()==cm
-              prefix="https://archive.org/download/"+quote(i,safe="")+"/"
-              url=prefix+quote(filename,safe=""); image=prefix+quote(cover,safe="")
-              digest(image,int(art["size"]),cm,bytes.fromhex("ffd8"))
-              sha=digest(url,size,md5,bytes.fromhex("377abcaf271c"))
-              assert not f.get("sha256") or f["sha256"].lower()==sha
-              assert sha not in hashes
-              hashes.add(sha); ids.add(sid)
-              new["ports"].append(dict(id=sid,name=name,short="Jogo de corrida do acervo R36SPORTSBR.",description="Jogo de corrida do acervo R36SPORTSBR. Consulte os requisitos antes de executar no console.",category="corrida",section="games",version="1.0",cover=image,download_url=url,source_page="https://archive.org/details/"+quote(i,safe=""),added=datetime.date.today().isoformat(),featured=False,notes="Tamanho, assinatura 7z, MD5 e SHA-256 conferidos integralmente. Compatibilidade física ainda não confirmada.",sha256=sha,size_bytes=size,md5=md5,cover_archive=image))
+                  assert length is not None and int(length)==size,"Tamanho remoto divergente"
+          hashes={p.get("sha256") for p in old["ports"]}
+          for sid,name,filename,size,sha,prior in targets:
+              assert sid not in ids and sha not in hashes and re.fullmatch("[a-f0-9]{64}",sha)
+              matches=[]
+              for i,d in inventory:
+                  if not d: continue
+                  for f in d.get("files",[]):
+                      n=f.get("name","")
+                      if normalized(n)==normalized(filename) and int(f.get("size") or 0)==size and f.get("source")=="original" and not private(f.get("private")) and "/" not in n:
+                          matches.append((i,d,f))
+              assert len(matches)==1,(name,"upload novo ausente ou ambíguo",len(matches))
+              i,d,f=matches[0]
+              md5=f.get("md5","").lower()
+              assert re.fullmatch("[a-f0-9]{32}",md5)
+              assert not f.get("sha256") or f["sha256"].lower()==sha,"SHA256 remoto divergente"
+              images=[a for a in d["files"] if a.get("source")=="original" and re.search(r"\.(jpg|jpeg|png|webp)$",a.get("name",""),re.I) and not a.get("name","").startswith("__") and "/" not in a.get("name","") and not private(a.get("private"))]
+              preferred=[a for a in images if normalized(a["name"].rsplit(".",1)[0])==normalized(name)]
+              images=preferred or images
+              assert len(images)==1,(name,"capa ausente ou ambígua")
+              art=images[0]
+              download=url(i,f["name"]); cover=url(i,art["name"])
+              head(download,size); head(cover,int(art["size"]))
+              new["ports"].append(dict(id=sid,name=name,short="Jogo de corrida.",description="Jogo de corrida. Consulte os requisitos antes de executar no console.",category="corrida",section="games",version="1.0",cover=cover,download_url=download,source_page="https://archive.org/details/"+quote(i,safe=""),added=datetime.date.today().isoformat(),featured=False,notes="Tamanho e disponibilidade conferidos. SHA-256 fornecido pelo mantenedor; integridade verificada pela loja após download. Compatibilidade física ainda não confirmada.",sha256=sha,size_bytes=size,md5=md5,cover_archive=cover))
+              ids.add(sid); hashes.add(sha)
               print("VALIDADO:",sid,size,sha,flush=True)
           assert new["ports"][:-2]==old["ports"]
           assert len({p["id"] for p in new["ports"]})==len(new["ports"])
           assert len({p["download_url"] for p in new["ports"]})==len(new["ports"])
           new["updated"]=datetime.date.today().isoformat()
           path.write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print("Total:",len(new["ports"]),flush=True)
+          print("TOTAL:",len(new["ports"]),flush=True)
           PY
       - name: Publicar somente catalog.json
         run: |
@@ -101,5 +121,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add catalog/catalog.json
-          git commit -m 'catalog: liberar NFS Underground e Underground 2 com SHA-256'
+          git commit -m 'catalog: liberar NFS Underground 1 e 2 com hashes fornecidos'
           git push origin HEAD:main
