@@ -1,7 +1,7 @@
 {
   "catalog_version": 1,
   "title": "R36S PORTS BR STORE",
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "ports": [
     {
       "id": "action-squad",
@@ -77,7 +77,8 @@
       "notes": "Metadados extraídos do Internet Archive; compatibilidade no R36S e requisitos de runtime ainda não testados.",
       "md5": "0e8d85296f9f9615692853931dc0e8d8",
       "size_bytes": 295805152,
-      "cover_archive": "https://archive.org/download/am2r-1795485521/AM2R.png"
+      "cover_archive": "https://archive.org/download/am2r-1795485521/AM2R.png",
+      "sha256": "323f86f1f87407d6fd6de43bea2eaf171c8613f1779b3f753c1d10e58212129b"
     },
     {
       "id": "animal-crossing",
@@ -190,7 +191,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 100530752,
       "md5": "cddcf3ab3d5908d4e524e695f4ef8924",
-      "cover_archive": "https://archive.org/download/asphalt-5-1796101568/Asphalt%205.jpg"
+      "cover_archive": "https://archive.org/download/asphalt-5-1796101568/Asphalt%205.jpg",
+      "sha256": "8d0bfe6db4f980b8c596ddd64b73d95e19928ab747d51809070d89bd1040671e"
     },
     {
       "id": "asphalt-6-adrenaline",
@@ -208,7 +210,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 450426436,
       "md5": "93ababf7b269c9011fe1e1c1efdaaf62",
-      "cover_archive": "https://archive.org/download/asphalt-6-adrenaline-1796103588/Asphalt%206%20Adrenaline.jpg"
+      "cover_archive": "https://archive.org/download/asphalt-6-adrenaline-1796103588/Asphalt%206%20Adrenaline.jpg",
+      "sha256": "a91f84580715e28e73e4c8e7fda5ec4d25965f26e3f04b8e1c9e8a00b1fa4f77"
     },
     {
       "id": "asphalt-7-heat",
@@ -226,7 +229,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 707563452,
       "md5": "3234188b9a6e0e08a022d529dd7a8ca4",
-      "cover_archive": "https://archive.org/download/asphalt-7-heat-1796104368/Asphalt%207%20Heat.jpg"
+      "cover_archive": "https://archive.org/download/asphalt-7-heat-1796104368/Asphalt%207%20Heat.jpg",
+      "sha256": "05c92010c1cc222dc2f9a8bba99211fe0c4b644d022dcaf5758114e8605853c9"
     },
     {
       "id": "asphalt-8-airborne",
@@ -244,7 +248,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 1650703624,
       "md5": "e7b01c71a896032cd1cf2f5975a183cb",
-      "cover_archive": "https://archive.org/download/asphalt-8-airborne-1796126709/Asphalt%208%20-%20Airborne.jpg"
+      "cover_archive": "https://archive.org/download/asphalt-8-airborne-1796126709/Asphalt%208%20-%20Airborne.jpg",
+      "sha256": "057e92f974494b65ab2f2dec97751feaa96b43aaa6a0f15683578f886c404a79"
     },
     {
       "id": "asphalt-xtreme",
@@ -262,7 +267,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 1321757788,
       "md5": "e0eaf6b764e730bcc7bc1bbd1055f8db",
-      "cover_archive": "https://archive.org/download/asphalt-xtreme-1796130084/Asphalt%20Xtreme.jpg"
+      "cover_archive": "https://archive.org/download/asphalt-xtreme-1796130084/Asphalt%20Xtreme.jpg",
+      "sha256": "64f30283ec29e3102894b05710b97240f7b3484553aee1f7c45429e92b903545"
     },
     {
       "id": "assassin-s-creed-pirates",
@@ -280,7 +286,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 809924272,
       "md5": "0c0dcac1993736e0cbc47b6ac728a3ca",
-      "cover_archive": "https://archive.org/download/assassin-s-creed-pirates-1796131779/Assassin%27s%20Creed%20Pirates.jpg"
+      "cover_archive": "https://archive.org/download/assassin-s-creed-pirates-1796131779/Assassin%27s%20Creed%20Pirates.jpg",
+      "sha256": "9a83fd76e9f45fec20498d7cec08e5b2284b8fc795177a8f99502722ecb99a9f"
     },
     {
       "id": "avgn",
@@ -336,7 +343,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 127351541,
       "md5": "bc21700ba66353a4784edde65891ce93",
-      "cover_archive": "https://archive.org/download/bad-2-bad-delta/BAD%202%20BAD%20DELTA.jpg"
+      "cover_archive": "https://archive.org/download/bad-2-bad-delta/BAD%202%20BAD%20DELTA.jpg",
+      "sha256": "413ed479d1743422e65c579150278b6d128dbcb5e20b172ce4b91d6854a21bae"
     },
     {
       "id": "balatro",
@@ -449,7 +457,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 79406905,
       "md5": "c53744b10ef9c6f2b59e627eef8b41bd",
-      "cover_archive": "https://archive.org/download/beach-buggy-racing-1796143178-1796143270/Beach%20Buggy%20Racing.jpg"
+      "cover_archive": "https://archive.org/download/beach-buggy-racing-1796143178-1796143270/Beach%20Buggy%20Racing.jpg",
+      "sha256": "b0ef7a905df68efc208b4571950f86af9f94656dc005baa176837af083ad6696"
     },
     {
       "id": "beach-buggy-racing-2",
@@ -467,7 +476,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 221897015,
       "md5": "2436489073942855788a7c42e1ecf2d3",
-      "cover_archive": "https://archive.org/download/beach-buggy-racing-2-1796142818/Beach%20Buggy%20Racing%202.jpg"
+      "cover_archive": "https://archive.org/download/beach-buggy-racing-2-1796142818/Beach%20Buggy%20Racing%202.jpg",
+      "sha256": "00562a821ad5d92cfc5b70ba1686fd360e381b1501db476d78c2015da6ac688a"
     },
     {
       "id": "beard-blade",
@@ -542,7 +552,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 1627164857,
       "md5": "e8bba95735b408ede0c863f22e9a7d29",
-      "cover_archive": "https://archive.org/download/bioshock-1796145678/BioShock.jpg"
+      "cover_archive": "https://archive.org/download/bioshock-1796145678/BioShock.jpg",
+      "sha256": "c2841ea3db058ff77e4c32de5c850414f64a269cd046f0cdf9f28d2557cd70ac"
     },
     {
       "id": "bit-trip-runner-2",
@@ -598,7 +609,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 1516733907,
       "md5": "3ca5aae39cb330a8d7272d3650febfbe",
-      "cover_archive": "https://archive.org/download/blasphemous-1796179742/Blasphemous.jpg"
+      "cover_archive": "https://archive.org/download/blasphemous-1796179742/Blasphemous.jpg",
+      "sha256": "c899c34ecfb50c34d3316f7fae282aef4580419fca261ac60f1cb766ae683eec"
     },
     {
       "id": "blasphemous-dublado-pt-br",
@@ -616,7 +628,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 1561834001,
       "md5": "64a8685da051578bde749810e6177657",
-      "cover_archive": "https://archive.org/download/blasphemous-dublado-pt-br-1796155922/Blasphemous%20Dublado%20PT-BR.jpg"
+      "cover_archive": "https://archive.org/download/blasphemous-dublado-pt-br-1796155922/Blasphemous%20Dublado%20PT-BR.jpg",
+      "sha256": "e8eb0f3ce5a73e62b3a8c1dde6046514ae905e4c4f61b7af6f5879136f2db463"
     },
     {
       "id": "blazing-beaks",
@@ -862,7 +875,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Link e capa verificados em 2026-11-30 por requisição parcial; compatibilidade e instalação física não testadas.",
-      "cover_archive": "https://archive.org/download/carmageddon.-7z/Carmageddon.png"
+      "cover_archive": "https://archive.org/download/carmageddon.-7z/Carmageddon.png",
+      "sha256": "dbde7ff77f45f12122a855930bd590b23073b3903d8d1d96b517e3b8463c8072"
     },
     {
       "id": "castle-of-illusion",
@@ -1032,7 +1046,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 58658319,
       "md5": "83619184f64d368ccf6c790364b4d29d",
-      "cover_archive": "https://archive.org/download/chicken-invaders-3/Chicken%20Invaders%203.jpg"
+      "cover_archive": "https://archive.org/download/chicken-invaders-3/Chicken%20Invaders%203.jpg",
+      "sha256": "635d6b4fc4e95a29f5508b09d3c4dfbbe4f1f17bd3f859d3434cc0f78a0e0729"
     },
     {
       "id": "chrono-trigger",
@@ -1126,7 +1141,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 2007315115,
       "md5": "e96def632d45e3b6dec43c57e3bdcee3",
-      "cover_archive": "https://archive.org/download/counter-strike-source-1796189064/Counter-Strike%20Source.jpg"
+      "cover_archive": "https://archive.org/download/counter-strike-source-1796189064/Counter-Strike%20Source.jpg",
+      "sha256": "94a6591e81c72cd936433b37441f20d4d14de1521be7f00e25d5cb1ca67baea7"
     },
     {
       "id": "crash-twinsanity",
@@ -1144,7 +1160,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 1007624925,
       "md5": "51d0e8a75345330e251e8bd25f2a11be",
-      "cover_archive": "https://archive.org/download/crash-twinsanity-1796205721/Crash%20Twinsanity.jpg"
+      "cover_archive": "https://archive.org/download/crash-twinsanity-1796205721/Crash%20Twinsanity.jpg",
+      "sha256": "077bdb20a817f9df1f724119f07b723124edea102b8e92b73265722d9f8ecfca"
     },
     {
       "id": "crashlands",
@@ -1257,7 +1274,8 @@
       "notes": "Compatibilidade e funcionamento no console ainda não verificados.",
       "size_bytes": 575556879,
       "md5": "657b9d4555b83404043a568d25b122c5",
-      "cover_archive": "https://archive.org/download/cuphead-1796212166/Cuphead.jpg"
+      "cover_archive": "https://archive.org/download/cuphead-1796212166/Cuphead.jpg",
+      "sha256": "5e4685744864bf172679d78891d0c6eff228a567d2b3c9260770bb35bffb2bb5"
     },
     {
       "id": "daikatana",
@@ -2035,7 +2053,8 @@
       "notes": "Metadados extraídos do Internet Archive; compatibilidade no R36S e requisitos de runtime ainda não testados.",
       "md5": "2078ddfda1e2a5c5c73f036a25dc7cd8",
       "size_bytes": 1946841297,
-      "cover_archive": "https://archive.org/download/final-fight-lns-ultimate/Final%20Fight%20-%20LNS%20Ultimate.png"
+      "cover_archive": "https://archive.org/download/final-fight-lns-ultimate/Final%20Fight%20-%20LNS%20Ultimate.png",
+      "sha256": "7ea7d96c2e2abbb7127f9315b99a898e89bbe4eee46794ec5868c0f87d02a254"
     },
     {
       "id": "finding-paradise",
@@ -2091,7 +2110,8 @@
       "notes": "Metadados extraídos do Internet Archive; compatibilidade no R36S e requisitos de runtime ainda não testados.",
       "md5": "044c9faa1414ba2663483c381867c6b9",
       "size_bytes": 2060400567,
-      "cover_archive": "https://archive.org/download/flatout2-1795715335/FlatOut2.jpg"
+      "cover_archive": "https://archive.org/download/flatout2-1795715335/FlatOut2.jpg",
+      "sha256": "6a81d35f8c02e8585e4c71446eb9a7d95e5beedab7e79477b76bef21136c9af4"
     },
     {
       "id": "flinthook",
@@ -2223,7 +2243,8 @@
       "notes": "Metadados extraídos do Internet Archive; compatibilidade no R36S e requisitos de runtime ainda não testados.",
       "md5": "ff133ad27085ce8b2a99232c65c7c36f",
       "size_bytes": 109876742,
-      "cover_archive": "https://archive.org/download/gauge-of-rage/Gauge%20Of%20Rage.png"
+      "cover_archive": "https://archive.org/download/gauge-of-rage/Gauge%20Of%20Rage.png",
+      "sha256": "7b0e0d58329dd3ce881e6edb8e18eabaf0f2abd85e92e3bf0fd03f0403c7b3f1"
     },
     {
       "id": "geometry-dash",
@@ -2355,7 +2376,8 @@
       "notes": "Metadados extraídos do Internet Archive; compatibilidade no R36S e requisitos de runtime ainda não testados.",
       "md5": "d9eb14d6a857da581d0cd0b86b9ee60c",
       "size_bytes": 260817531,
-      "cover_archive": "https://archive.org/download/guitar-nix/GuitarNix.png"
+      "cover_archive": "https://archive.org/download/guitar-nix/GuitarNix.png",
+      "sha256": "9461da551c8f2d1fafec96ce1ac5088eead0a80f18c6d35c1379f74adc9bbeaf"
     },
     {
       "id": "gunbrick-reloaded",
@@ -2411,7 +2433,8 @@
       "notes": "Metadados extraídos do Internet Archive; compatibilidade no R36S e requisitos de runtime ainda não testados.",
       "md5": "2e810a960170afada3ab8cd7c3a98f87",
       "size_bytes": 6489942135,
-      "cover_archive": "https://archive.org/download/half-life-2-ep1-ep2-lost-portal-dublado-hf2-ep1-lost-e-portal/Half-Life%202%20-%20EP1%2C%20EP2%2C%20Lost%20%2B%20Portal%20%28%20DUBLADO%20HF2%2C%20EP1%2C%20LOST%20E%20PORTAL%20%29.jpg"
+      "cover_archive": "https://archive.org/download/half-life-2-ep1-ep2-lost-portal-dublado-hf2-ep1-lost-e-portal/Half-Life%202%20-%20EP1%2C%20EP2%2C%20Lost%20%2B%20Portal%20%28%20DUBLADO%20HF2%2C%20EP1%2C%20LOST%20E%20PORTAL%20%29.jpg",
+      "sha256": "8e941a47feeb9937fcb06c31e9017e391a37df94944f553b8c033886cc0d9b99"
     },
     {
       "id": "hammerwatch",
@@ -2429,7 +2452,8 @@
       "notes": "Metadados extraídos do Internet Archive; compatibilidade no R36S e requisitos de runtime ainda não testados.",
       "md5": "a35916bbd062c2488f4ed9038f35a990",
       "size_bytes": 154987132,
-      "cover_archive": "https://archive.org/download/hammerwatch/Hammerwatch.png"
+      "cover_archive": "https://archive.org/download/hammerwatch/Hammerwatch.png",
+      "sha256": "37e50c7c09f99c6b32120cf80a2b09c6b308eab052e3a182f1c06b57a06e07cb"
     },
     {
       "id": "hatchwell",
@@ -2561,7 +2585,8 @@
       "notes": "Metadados extraídos do Internet Archive; compatibilidade no R36S e requisitos de runtime ainda não testados.",
       "md5": "420fb40f707ed40d8159ee15b793cb80",
       "size_bytes": 22033310,
-      "cover_archive": "https://archive.org/download/humming-out/Humming%20Out.png"
+      "cover_archive": "https://archive.org/download/humming-out/Humming%20Out.png",
+      "sha256": "dd138302684c37aff357ea0ac4423d7087fb611a5e18a138fed8b6a540ffe1a0"
     },
     {
       "id": "hyper-light-drifter",
@@ -2617,7 +2642,8 @@
       "notes": "Metadados extraídos do Internet Archive; compatibilidade no R36S e requisitos de runtime ainda não testados.",
       "md5": "8ec47c9cc39221b0f56d7e945f4061e4",
       "size_bytes": 109832040,
-      "cover_archive": "https://archive.org/download/iconoclasts-1795755603/Iconoclasts.png"
+      "cover_archive": "https://archive.org/download/iconoclasts-1795755603/Iconoclasts.png",
+      "sha256": "9c1f3d9c588d2159e74b37ee5d007bc5df291c3097186ebb6351c02304c22303"
     },
     {
       "id": "into-the-breach",
@@ -2654,7 +2680,8 @@
       "notes": "Metadados extraídos do Internet Archive; compatibilidade no R36S e requisitos de runtime ainda não testados.",
       "md5": "57cf160cb98407363d6d395314c58aa8",
       "size_bytes": 153186386,
-      "cover_archive": "https://archive.org/download/isles-of-sea-and-sky/Isles%20of%20Sea%20and%20Sky.png"
+      "cover_archive": "https://archive.org/download/isles-of-sea-and-sky/Isles%20of%20Sea%20and%20Sky.png",
+      "sha256": "25fbd624212f1c0aac5ce7001f1997e0e8e47c7141583ebb5c1fb534df469a40"
     },
     {
       "id": "itta",
@@ -2789,7 +2816,8 @@
       "notes": "Metadados extraídos do Internet Archive; compatibilidade no R36S e requisitos de runtime ainda não testados.",
       "md5": "d22a004cd1b7c9ba2b0b429229e05e79",
       "size_bytes": 76910682,
-      "cover_archive": "https://archive.org/download/la-mulana-1795777756/La-Mulana.png"
+      "cover_archive": "https://archive.org/download/la-mulana-1795777756/La-Mulana.png",
+      "sha256": "f6bb42372f71e2a921707914aaf263ee0a3f791c685be2b9b065358504771949"
     },
     {
       "id": "lasagna-boy-classic",
@@ -2807,7 +2835,8 @@
       "notes": "Metadados extraídos do Internet Archive; compatibilidade no R36S e requisitos de runtime ainda não testados.",
       "md5": "a14a7c64f356e6b6d46ed922b0e5472f",
       "size_bytes": 25866397,
-      "cover_archive": "https://archive.org/download/lasagna-boy-classic/Lasagna%20Boy%20Classic.png"
+      "cover_archive": "https://archive.org/download/lasagna-boy-classic/Lasagna%20Boy%20Classic.png",
+      "sha256": "50d2d7c49d6cb5f1bcc9943d755ef405420ad7fe80d2905ab6cc77888bd5552a"
     },
     {
       "id": "lego-racers",
@@ -2863,7 +2892,8 @@
       "notes": "Metadados extraídos do Internet Archive; compatibilidade no R36S e requisitos de runtime ainda não testados.",
       "md5": "8c10f68e4dcb28567bcccc3970be2829",
       "size_bytes": 363526216,
-      "cover_archive": "https://archive.org/download/lisa-the-bashful/LISA%20-%20The%20Bashful.png"
+      "cover_archive": "https://archive.org/download/lisa-the-bashful/LISA%20-%20The%20Bashful.png",
+      "sha256": "1aab52fb00ea76f965f7e3c24e944934c5483c7ba2e7b57bf3c0f35bde71e475"
     },
     {
       "id": "lisa-the-hopeful",
@@ -2881,7 +2911,8 @@
       "notes": "Metadados extraídos do Internet Archive; compatibilidade no R36S e requisitos de runtime ainda não testados.",
       "md5": "9f15544680c6ffee54968fc1f563d8cb",
       "size_bytes": 383774953,
-      "cover_archive": "https://archive.org/download/lisa-the-hopeful/LISA%20-%20The%20Hopeful.png"
+      "cover_archive": "https://archive.org/download/lisa-the-hopeful/LISA%20-%20The%20Hopeful.png",
+      "sha256": "360ad8ed5fea0756638cc7c3bc31e9b020b403162013cd5ae36bf6ee903e28e3"
     },
     {
       "id": "lisa-the-painful",
@@ -2937,7 +2968,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Link e capa verificados em 2026-11-30 por requisição parcial; compatibilidade e instalação física não testadas.",
-      "cover_archive": "https://archive.org/download/loop-hero-1795796911/Loop%20Hero.png"
+      "cover_archive": "https://archive.org/download/loop-hero-1795796911/Loop%20Hero.png",
+      "sha256": "0b5627e06c93a2f56e856412004119ede8dea96780a23df1a348d4a234f0cfbe"
     },
     {
       "id": "lost-potato",
@@ -2974,7 +3006,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Upload marcado como verificado pelo gerenciador do acervo; compatibilidade no R36S e requisitos de runtime ainda não confirmados.",
-      "cover_archive": "https://archive.org/download/lsw-the-skywalker-saga/LSW%20-%20The%20Skywalker%20Saga.png"
+      "cover_archive": "https://archive.org/download/lsw-the-skywalker-saga/LSW%20-%20The%20Skywalker%20Saga.png",
+      "sha256": "b14efe1322e3cae5c526111eaab0baaf79e0d796ec7c2bca93d68fe6a46b9923"
     },
     {
       "id": "lugaru-hd",
@@ -3144,7 +3177,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Upload marcado como verificado pelo gerenciador do acervo; compatibilidade no R36S e requisitos de runtime ainda não confirmados.",
-      "cover_archive": "https://archive.org/download/maze-mice/Maze%20Mice.png"
+      "cover_archive": "https://archive.org/download/maze-mice/Maze%20Mice.png",
+      "sha256": "1ab958a31bd865f761ab3206b6ea3fc896105a3d9b5eb068a94f23d8de14dbb6"
     },
     {
       "id": "medal-of-honor-allied-assault",
@@ -3162,7 +3196,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Link e capa verificados em 2026-11-30 por requisição parcial; compatibilidade e instalação física não testadas.",
-      "cover_archive": "https://archive.org/download/medal-of-honor-allied-assault-1795824788/Medal%20of%20Honor%20-%20Allied%20Assault.png"
+      "cover_archive": "https://archive.org/download/medal-of-honor-allied-assault-1795824788/Medal%20of%20Honor%20-%20Allied%20Assault.png",
+      "sha256": "e93a0ac89ae812647646b7d33a0690718d38cffae8981b2485b2b5159974ce19"
     },
     {
       "id": "megaman-rock-n-roll",
@@ -3408,7 +3443,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Upload marcado como verificado pelo gerenciador do acervo; compatibilidade no R36S e requisitos de runtime ainda não confirmados.",
-      "cover_archive": "https://archive.org/download/nuclear-throne-mobile/Nuclear%20Throne%20Mobile.png"
+      "cover_archive": "https://archive.org/download/nuclear-throne-mobile/Nuclear%20Throne%20Mobile.png",
+      "sha256": "6ae8896f361fbacfdb3f403c8551812ab67cc49cd603ab58e3400745461920c7"
     },
     {
       "id": "oceanhorn-chronos-dungeon",
@@ -3445,7 +3481,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Link e capa verificados em 2026-11-30 por requisição parcial; compatibilidade e instalação física não testadas.",
-      "cover_archive": "https://archive.org/download/oni-1795913875/Oni.png"
+      "cover_archive": "https://archive.org/download/oni-1795913875/Oni.png",
+      "sha256": "e414a3c2a00c1ebd052a24216a266b69890a2974fe1d190d7c32a2980db36334"
     },
     {
       "id": "outrider-mako",
@@ -3520,7 +3557,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Upload marcado como verificado pelo gerenciador do acervo; compatibilidade no R36S e requisitos de runtime ainda não confirmados.",
-      "cover_archive": "https://archive.org/download/pekka-kana-2/Pekka%20Kana%202.png"
+      "cover_archive": "https://archive.org/download/pekka-kana-2/Pekka%20Kana%202.png",
+      "sha256": "cd254ad7107071527d485212d6bfa85ceea7e6cb19bedbc1b24c5d70b30a322f"
     },
     {
       "id": "pes-6",
@@ -3595,7 +3633,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Upload marcado como verificado pelo gerenciador do acervo; compatibilidade no R36S e requisitos de runtime ainda não confirmados.",
-      "cover_archive": "https://archive.org/download/pokemon-decay/Pokemon%20Decay.png"
+      "cover_archive": "https://archive.org/download/pokemon-decay/Pokemon%20Decay.png",
+      "sha256": "0cd4d2a334c67b4bbab35af69284631d3f43aed825930210b4ac516a7a4ad8f0"
     },
     {
       "id": "pokemon-rejuvenation",
@@ -3632,7 +3671,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Link e capa verificados em 2026-11-30 por requisição parcial; compatibilidade e instalação física não testadas.",
-      "cover_archive": "https://archive.org/download/prince-of-persia-classic-1795920416/Prince%20of%20Persia%20Classic.png"
+      "cover_archive": "https://archive.org/download/prince-of-persia-classic-1795920416/Prince%20of%20Persia%20Classic.png",
+      "sha256": "db5d2de5087c689ba1673440b9e9411bac3b6ea7985fbdc22d1c6dd4ac6fb693"
     },
     {
       "id": "prizefighters-2",
@@ -3669,7 +3709,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Upload marcado como verificado pelo gerenciador do acervo; compatibilidade no R36S e requisitos de runtime ainda não confirmados.",
-      "cover_archive": "https://archive.org/download/pvz-goty-edition/PvZ%20-%20GOTY%20Edition.png"
+      "cover_archive": "https://archive.org/download/pvz-goty-edition/PvZ%20-%20GOTY%20Edition.png",
+      "sha256": "4373316f7dece0d0641d282706e4a337fe481ee4d13a907d9b9f0d57d65e753d"
     },
     {
       "id": "race-into-space",
@@ -3972,7 +4013,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Link e capa verificados em 2026-11-30 por requisição parcial; compatibilidade e instalação física não testadas.",
-      "cover_archive": "https://archive.org/download/sonic-mania-1795938838/Sonic%20-%20Mania.png"
+      "cover_archive": "https://archive.org/download/sonic-mania-1795938838/Sonic%20-%20Mania.png",
+      "sha256": "ba537fad8bad60c97232565cc10d6c3dc89ac8d8c90e5165c245d009a508a0a7"
     },
     {
       "id": "sophstar",
@@ -4142,7 +4184,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Upload marcado como verificado pelo gerenciador do acervo; compatibilidade no R36S e requisitos de runtime ainda não confirmados.",
-      "cover_archive": "https://archive.org/download/steamworld-dig-2/Steamworld%20Dig%202.png"
+      "cover_archive": "https://archive.org/download/steamworld-dig-2/Steamworld%20Dig%202.png",
+      "sha256": "5618cf453fd1afcf6557947c1e83ec98f54093c13533d746bbcce55e5906fdda"
     },
     {
       "id": "steamworld-heist",
@@ -4369,7 +4412,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Link e capa verificados em 2026-11-30 por requisição parcial; compatibilidade e instalação física não testadas.",
-      "cover_archive": "https://archive.org/download/the-amazing-spider-man-2-1795960654/The%20Amazing%20Spider-Man%202.png"
+      "cover_archive": "https://archive.org/download/the-amazing-spider-man-2-1795960654/The%20Amazing%20Spider-Man%202.png",
+      "sha256": "b58f6a5ded3320ac1c6670dc7c327643a526b92114fac541b3584055f3d1e3cf"
     },
     {
       "id": "the-cat-lady",
@@ -4387,7 +4431,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Link e capa verificados em 2026-11-30 por requisição parcial; compatibilidade e instalação física não testadas.",
-      "cover_archive": "https://archive.org/download/the-cat-lady-1795961092/The%20Cat%20Lady.png"
+      "cover_archive": "https://archive.org/download/the-cat-lady-1795961092/The%20Cat%20Lady.png",
+      "sha256": "d35b573d46fd48e7073979043965cb37eb33e390fae247639ac070df16f3de4d"
     },
     {
       "id": "the-escapists",
@@ -4595,7 +4640,8 @@
       "added": "2026-11-30",
       "featured": false,
       "notes": "Link e capa verificados em 2026-11-30 por requisição parcial; compatibilidade e instalação física não testadas.",
-      "cover_archive": "https://archive.org/download/victory-heat-rally-1795987935/Victory%20Heat%20Rally.png"
+      "cover_archive": "https://archive.org/download/victory-heat-rally-1795987935/Victory%20Heat%20Rally.png",
+      "sha256": "8d826265fa7ead0be1ac6d4e0633a1a120e02526398fab910a17851101912f9b"
     },
     {
       "id": "virtual-cottage",
