@@ -18,7 +18,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       SOURCE_REPO: JammesPark/R36S-PORTS-BR-STORE
-      SOURCE_SHA: 77e4be85e9c75a70f536ae5951e26c7afd4dd326
+      SOURCE_SHA: 97e423f1b9412b35e386ee5e4fcbb4a74e6e1c68
       VERSION: 0.7.1-beta
       PREVIOUS_FEED_SHA: 8ed42e160e26b22ed33f1242cae970a8da90e5de
     steps:
