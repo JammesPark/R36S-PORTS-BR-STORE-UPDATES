@@ -5449,7 +5449,7 @@
       "category": "tiro",
       "section": "games",
       "version": "1.0",
-      "cover": "https://archive.org/download/unkilled-zombie/Unkilled%20Zombie.jpg",
+      "cover": "https://r36s-ports-br-covers.james-spanico.workers.dev/covers/unkilled-zombie_a1f01788.jpg",
       "download_url": "https://archive.org/download/unkilled-zombie/Unkilled%20Zombie.7z",
       "source_page": "https://archive.org/details/unkilled-zombie",
       "added": "2026-12-10",
@@ -5457,8 +5457,7 @@
       "notes": "Metadados e disponibilidade verificados no Internet Archive; SHA-256 fornecido pelo mantenedor. Compatibilidade e requisitos de runtime ainda não testados.",
       "sha256": "bd39d6837db9730cd4aa231d29962bdf0cb4b7960d51e66bab3956cce1363178",
       "size_bytes": 1412427916,
-      "md5": "0519dc4e8327dd5d3bed101b836a9024",
-      "cover_archive": "https://archive.org/download/unkilled-zombie/Unkilled%20Zombie.jpg"
+      "md5": "0519dc4e8327dd5d3bed101b836a9024"
     },
     {
       "id": "urban-chaos",
