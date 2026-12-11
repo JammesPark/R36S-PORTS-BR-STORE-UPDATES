@@ -1,13 +1,13 @@
 {
   "channel": "beta",
   "status": "published",
-  "version": "0.7.0-beta",
-  "notes": "Surge Edition como tema padrão, Force Nexus Light e Dark integrados, 300 ports no catálogo online, melhorias de desempenho, compatibilidade e segurança. Baseado no R36S PORT HUB, por Lag do Lira. GPL-3.0.",
-  "source_url": "https://github.com/JammesPark/R36S-PORTS-BR-STORE/archive/refs/tags/v0.7.0-beta.zip",
-  "url": "https://github.com/JammesPark/R36S-PORTS-BR-STORE-UPDATES/releases/download/v0.7.0-beta/R36SPORTSBR_STORE_0.7.0-beta.zip",
-  "sha256": "45dd9f8253fed47c9c8da94ae92b7950b8e77a57fa6f26f884af0e72fb3e90de",
-  "size": 20954595,
-  "full_url": "https://github.com/JammesPark/R36S-PORTS-BR-STORE-UPDATES/releases/download/v0.7.0-beta/R36SPORTSBR_STORE_0.7.0-beta_OTA.zip",
-  "full_sha256": "8c0a1410eea1a0d1d658aaab540371d709bfdd3e65fe536bcaa962748ae17549",
-  "full_size": 20948076
+  "version": "0.7.1-beta",
+  "notes": "Correcoes de downloads e instalacao, PortMaster e runtimes, desinstalacao segura, SD1/SD2, telas verticais e categoria unica PT-BR. Baseado no R36S PORT HUB, por Lag do Lira. GPL-3.0.",
+  "source_url": "https://github.com/JammesPark/R36S-PORTS-BR-STORE/archive/refs/tags/v0.7.1-beta.zip",
+  "url": "https://github.com/JammesPark/R36S-PORTS-BR-STORE-UPDATES/releases/download/v0.7.1-beta/R36SPORTSBR_STORE_0.7.1-beta.zip",
+  "sha256": "9f59ac062caff3cb04436bc20e3527be61f15ed3106f4ee53cb866ac840c2713",
+  "size": 21023152,
+  "full_url": "https://github.com/JammesPark/R36S-PORTS-BR-STORE-UPDATES/releases/download/v0.7.1-beta/R36SPORTSBR_STORE_0.7.1-beta_OTA.zip",
+  "full_sha256": "c497e085ff9bf4e3d46914ff0b1d252eac1845ec2adfd8b15373ca26a8e7b414",
+  "full_size": 21016677
 }
