@@ -11,7 +11,7 @@ Este repositório distribui **somente atualizações da R36SPORTSBR STORE**. O c
 - **Não** contém ROMs, BIOS proprietárias ou arquivos de jogos comerciais.
 - O catálogo R36S BR e o catálogo do Lag do Lira permanecem separados.
 
-**Estado:** aguardando a primeira Release verificada. Nenhuma atualização está ativa por enquanto.
+**Estado: OTA suspensa.** Distribuição suspensa temporariamente: 0.7.1-beta e 0.7.2-beta em investigação de estabilidade. Não instale ou atualize. Nenhum downgrade automático.
 
 ### Autoria e licença
 

@@ -1,13 +1,10 @@
 {
   "channel": "beta",
-  "status": "published",
+  "status": "suspended",
   "version": "0.7.2-beta",
-  "notes": "Correcao do gerenciador Wi-Fi no ArchR, preservando downloads, SD1/SD2 e categoria PT-BR. Baseado no R36S PORT HUB, por Lag do Lira. GPL-3.0.",
-  "source_url": "https://github.com/JammesPark/R36S-PORTS-BR-STORE/archive/refs/tags/v0.7.2-beta.zip",
-  "url": "https://github.com/JammesPark/R36S-PORTS-BR-STORE-UPDATES/releases/download/v0.7.2-beta/R36SPORTSBR_STORE_0.7.2-beta.zip",
-  "sha256": "242d8b599f8634afd6b18a33c7559a2afb7f8fc5a82e279ef5741347c2853b19",
-  "size": 21022946,
-  "full_url": "https://github.com/JammesPark/R36S-PORTS-BR-STORE-UPDATES/releases/download/v0.7.2-beta/R36SPORTSBR_STORE_0.7.2-beta.zip",
-  "full_sha256": "242d8b599f8634afd6b18a33c7559a2afb7f8fc5a82e279ef5741347c2853b19",
-  "full_size": 21022946
+  "notes": "Distribuição suspensa temporariamente: 0.7.1-beta e 0.7.2-beta em investigação de estabilidade. Não instale ou atualize. Nenhum downgrade automático.",
+  "suspended_versions": [
+    "0.7.1-beta",
+    "0.7.2-beta"
+  ]
 }
