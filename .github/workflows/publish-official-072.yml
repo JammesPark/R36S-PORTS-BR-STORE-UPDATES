@@ -1,0 +1,137 @@
+name: Publicar OTA oficial 0.7.2-beta
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-official-072.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: official-ota-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'JammesPark/R36S-PORTS-BR-STORE-UPDATES' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SOURCE_REPO: JammesPark/R36S-PORTS-BR-STORE
+      SOURCE_SHA: 9c4438c9f2ff174d012239fac2dafbae147adad9
+      VERSION: 0.7.2-beta
+      PREVIOUS_FEED_SHA: 16f0f7b9fe8174cbeb728bf59d066e8112dc5012
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Aguardar validacao completa da fonte aprovada
+        run: |
+          set -euo pipefail
+          test "$GH_REPO" = 'JammesPark/R36S-PORTS-BR-STORE-UPDATES'
+          for attempt in $(seq 1 60); do
+            runs=$(gh api "repos/$SOURCE_REPO/actions/workflows/build.yml/runs?head_sha=$SOURCE_SHA&per_page=10" 2>/dev/null || true)
+            if [ -n "$runs" ]; then
+              status=$(jq -r --arg sha "$SOURCE_SHA" '[.workflow_runs[]|select(.head_sha==$sha and .head_branch=="release/0.7.2-beta" and .event=="push")]|first|.status // ""' <<<"$runs")
+              conclusion=$(jq -r --arg sha "$SOURCE_SHA" '[.workflow_runs[]|select(.head_sha==$sha and .head_branch=="release/0.7.2-beta" and .event=="push")]|first|.conclusion // ""' <<<"$runs")
+              if [ "$status" = completed ]; then
+                test "$conclusion" = success || { echo "::error::Validacao oficial nao aprovada: $conclusion"; exit 1; }
+                echo "Validacao oficial aprovada: $SOURCE_SHA"
+                exit 0
+              fi
+            fi
+            echo "Validacao da fonte ainda nao concluida ($attempt/60)"
+            sleep 60
+          done
+          echo "::error::Validacao oficial nao confirmada; OTA preservada."
+          exit 1
+      - name: Conferir release publica e baixar os arquivos aprovados
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          test "$(gh api "repos/$SOURCE_REPO/commits/$tag" --jq .sha)" = "$SOURCE_SHA"
+          test "$(gh api "repos/$SOURCE_REPO/git/ref/heads/main" --jq .object.sha)" = "$SOURCE_SHA"
+          gh api "repos/$SOURCE_REPO/releases/tags/$tag" > "$RUNNER_TEMP/source-release.json"
+          jq -e --arg tag "$tag" '.tag_name==$tag and .draft==false and .prerelease==false' "$RUNNER_TEMP/source-release.json"
+          mkdir -p "$RUNNER_TEMP/publish"
+          cd "$RUNNER_TEMP/publish"
+          for file in "R36SPORTSBR_STORE_$VERSION.zip" "R36SPORTSBR_STORE_${VERSION}_UPDATE.zip" INSTALAR_R36S_PORTS_BR_STORE.sh ARIA2_ARM64_SOURCE_KIT.tar.gz SHA256SUMS.txt; do
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 3 --max-time 180 "https://github.com/$SOURCE_REPO/releases/download/$tag/$file" -o "$file"
+          done
+          python3 - <<'PY'
+          import hashlib, json, os, zipfile, io, re
+          from pathlib import Path
+          version=os.environ["VERSION"]
+          source=json.loads((Path(os.environ["RUNNER_TEMP"])/"source-release.json").read_text())
+          prefix=f"R36SPORTSBR_STORE_{version}"
+          names={prefix+".zip",prefix+"_UPDATE.zip","INSTALAR_R36S_PORTS_BR_STORE.sh","ARIA2_ARM64_SOURCE_KIT.tar.gz","SHA256SUMS.txt"}
+          assets={a["name"]:a for a in source["assets"]}
+          assert names.issubset(assets)
+          digests={}
+          for name in names:
+              raw=Path(name).read_bytes()
+              digest=hashlib.sha256(raw).hexdigest()
+              assert len(raw)==assets[name]["size"]
+              assert assets[name].get("digest")=="sha256:"+digest
+              digests[name]=digest
+          for sums, expected in (("SHA256SUMS.txt",names-{"SHA256SUMS.txt"}),):
+              entries={}
+              for line in Path(sums).read_text().splitlines():
+                  digest,name=line.split(maxsplit=1)
+                  assert name not in entries and name in expected and digest==digests[name]
+                  entries[name]=digest
+              assert set(entries)==expected
+          for suffix in (".zip",):
+              with zipfile.ZipFile(prefix+suffix) as z:
+                  assert z.testzip() is None
+                  m=json.loads(z.read("update_manifest.json"))
+                  assert m["name"]=="R36S PORTS BR STORE" and m["type"]=="full"
+                  assert m.get("version_label",m["version"])==version
+                  assert "R36S PORTS BR STORE.sh" in z.namelist()
+                  with zipfile.ZipFile(io.BytesIO(z.read("r36sportsbrstore/game.love"))) as g:
+                      cfg=g.read("config.lua").decode()
+                      assert 'C.VERSION_NUM = "'+version+'"' in cfg and 'C.EXPERIMENTAL = false' in cfg
+                      assert "R36S-PORTS-BR-STORE-UPDATES/main/update.json" in cfg
+                      assert "core/port_language.lua" in g.namelist()
+                      assert not any(n.startswith("themes/rebel/") for n in g.namelist())
+          feed={"channel":"beta","status":"published","version":version,
+                "notes":"Correcao do gerenciador Wi-Fi no ArchR, preservando downloads, SD1/SD2 e categoria PT-BR. Baseado no R36S PORT HUB, por Lag do Lira. GPL-3.0.",
+                "source_url":f"https://github.com/{os.environ['SOURCE_REPO']}/archive/refs/tags/v{version}.zip"}
+          for suffix,field in ((".zip",""),(".zip","full_")):
+              name=prefix+suffix
+              feed[field+"url"]=f"https://github.com/{os.environ['GH_REPO']}/releases/download/v{version}/{name}"
+              feed[field+"sha256"]=digests[name]
+              feed[field+"size"]=Path(name).stat().st_size
+          Path("update.json").write_text(json.dumps(feed,ensure_ascii=False,indent=2)+"\n")
+          print("PASS SHA256 de todos os arquivos, identidade oficial, manifestos e categoria PT-BR")
+          PY
+          sh -n INSTALAR_R36S_PORTS_BR_STORE.sh
+      - name: Publicar e verificar pacotes no repositorio OTA
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          test "$(gh api "repos/$GH_REPO/contents/update.json?ref=main" --jq .sha)" = "$PREVIOUS_FEED_SHA"
+          if gh release view "$tag" --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo "::error::Release OTA ja existe; nao sobrescrever."
+            exit 1
+          fi
+          cd "$RUNNER_TEMP/publish"
+          gh release create "$tag" --repo "$GH_REPO" --target "$GITHUB_SHA" --draft --latest=false --title "R36S PORTS BR STORE $VERSION" --notes "Pacotes oficiais aprovados. Inclui instalador SH, atualizacoes e fontes Aria2." ./*.zip ./INSTALAR_R36S_PORTS_BR_STORE.sh ./ARIA2_ARM64_SOURCE_KIT.tar.gz ./SHA256SUMS.txt ./update.json
+          mkdir -p "$RUNNER_TEMP/verify"
+          gh release download "$tag" --repo "$GH_REPO" --dir "$RUNNER_TEMP/verify"
+          for file in *; do cmp "$file" "$RUNNER_TEMP/verify/$file"; done
+          gh release edit "$tag" --repo "$GH_REPO" --draft=false --prerelease=false --latest
+          mkdir -p "$RUNNER_TEMP/public"
+          for file in *; do
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 3 --max-time 180 "https://github.com/$GH_REPO/releases/download/$tag/$file" -o "$RUNNER_TEMP/public/$file"
+            cmp "$file" "$RUNNER_TEMP/public/$file"
+          done
+      - name: Ativar manifesto OTA somente depois dos arquivos publicos
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/contents/update.json?ref=main" --jq .sha)" = "$PREVIOUS_FEED_SHA"
+          content=$(base64 -w0 "$RUNNER_TEMP/publish/update.json")
+          gh api --method PUT "repos/$GH_REPO/contents/update.json" -f message="release: ativar OTA oficial 0.7.2-beta" -f content="$content" -f sha="$PREVIOUS_FEED_SHA" -f branch=main --jq .commit.sha
+          gh api "repos/$GH_REPO/contents/update.json?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/feed-live.json"
+          cmp "$RUNNER_TEMP/publish/update.json" "$RUNNER_TEMP/feed-live.json"
+          echo "OTA OFICIAL PUBLICADA: $VERSION"
