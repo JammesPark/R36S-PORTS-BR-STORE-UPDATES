@@ -2722,25 +2722,6 @@
       "cover_archive": "https://archive.org/download/glass-moon/Glass%20Moon.png"
     },
     {
-      "id": "god-of-war-collection-v7-v1-8-0",
-      "name": "God of War Collection V7 v1.8.0",
-      "short": "Ação e aventura com combates inspirados na mitologia.",
-      "description": "Ação e aventura com combates inspirados na mitologia. Edição disponibilizada no acervo R36SPORTSBR. Consulte os requisitos e arquivos necessários antes de executar no console.",
-      "category": "acao",
-      "section": "games",
-      "version": "1.0",
-      "cover": "https://r36s-ports-br-covers.james-spanico.workers.dev/covers/god-of-war-collection-v7-v1-8-0_f9ead1f8.jpg",
-      "download_url": "https://archive.org/download/god-of-war-collection-v7-v1-8-0/God%20of%20War%20Collection%20V7%20v1.8.0.7z",
-      "source_page": "https://archive.org/details/god-of-war-collection-v7-v1-8-0",
-      "added": "2026-11-26",
-      "featured": false,
-      "notes": "Port do acervo R36SPORTSBR. Compatibilidade com sistemas operacionais e requisitos de runtime ainda não verificados.",
-      "sha256": "7cb4f0ca69168f8a4b3853e3aa446256bdf9f4fe40378862a252fe695c393d92",
-      "size_bytes": 3037242381,
-      "md5": "141c4782bf4d3d519f22a6a5794f7c26",
-      "cover_archive": "https://archive.org/download/god-of-war-collection-v7-v1-8-0/God%20of%20War%20Collection%20V7%20v1.8.0.jpg"
-    },
-    {
       "id": "godstone",
       "name": "Godstone",
       "short": "RPG roguelike de exploração de masmorras e fantasia sombria.",
