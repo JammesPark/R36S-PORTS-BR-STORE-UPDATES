@@ -2734,11 +2734,12 @@
       "source_page": "https://archive.org/details/god-of-war-collection.-7z_202612",
       "added": "2026-12-16",
       "featured": false,
-      "notes": "Metadados fornecidos pelo mantenedor. SHA-256 não informado pelo Internet Archive; MD5 e SHA-1 registrados. Miniatura JPEG utilizada porque o acervo informa divergência entre o tipo e a extensão da imagem original. Compatibilidade física e integridade após download ainda não verificadas. Versão de catálogo inicial, não representa versão confirmada do port.",
+      "notes": "Metadados fornecidos pelo mantenedor. SHA-256, MD5 e SHA-1 fornecidos pelo mantenedor. Miniatura JPEG utilizada porque o acervo informa divergência entre o tipo e a extensão da imagem original. Compatibilidade física e integridade após download ainda não verificadas. Versão de catálogo inicial, não representa versão confirmada do port.",
       "size_bytes": 3037352495,
       "md5": "5c75c5684c051b661963d550bb42d4c4",
       "sha1": "9171b6c24642b825da7f0fa7f5d00e2518afc63e",
-      "cover_archive": "https://archive.org/download/god-of-war-collection.-7z_202612/God%20of%20War%20Collection.png"
+      "cover_archive": "https://archive.org/download/god-of-war-collection.-7z_202612/God%20of%20War%20Collection.png",
+      "sha256": "386f036b5751f43217cde94045eaae3fffaf4b1e75f510866405f81eb22d163e"
     },
     {
       "id": "godstone",
