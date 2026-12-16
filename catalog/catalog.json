@@ -2722,6 +2722,25 @@
       "cover_archive": "https://archive.org/download/glass-moon/Glass%20Moon.png"
     },
     {
+      "id": "god-of-war-collection",
+      "name": "God of War Collection",
+      "short": "Port de God of War Collection para R36S.",
+      "description": "Port de God of War Collection para R36S. Descompactar com 7-Zip.",
+      "category": "acao",
+      "section": "games",
+      "version": "1.0",
+      "cover": "https://archive.org/download/god-of-war-collection.-7z_202612/__ia_thumb.jpg",
+      "download_url": "https://archive.org/download/god-of-war-collection.-7z_202612/God%20of%20War%20Collection.7z",
+      "source_page": "https://archive.org/details/god-of-war-collection.-7z_202612",
+      "added": "2026-12-16",
+      "featured": false,
+      "notes": "Metadados fornecidos pelo mantenedor. SHA-256 não informado pelo Internet Archive; MD5 e SHA-1 registrados. Miniatura JPEG utilizada porque o acervo informa divergência entre o tipo e a extensão da imagem original. Compatibilidade física e integridade após download ainda não verificadas. Versão de catálogo inicial, não representa versão confirmada do port.",
+      "size_bytes": 3037352495,
+      "md5": "5c75c5684c051b661963d550bb42d4c4",
+      "sha1": "9171b6c24642b825da7f0fa7f5d00e2518afc63e",
+      "cover_archive": "https://archive.org/download/god-of-war-collection.-7z_202612/God%20of%20War%20Collection.png"
+    },
+    {
       "id": "godstone",
       "name": "Godstone",
       "short": "RPG roguelike de exploração de masmorras e fantasia sombria.",
