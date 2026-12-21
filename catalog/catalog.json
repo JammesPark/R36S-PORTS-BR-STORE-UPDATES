@@ -1,7 +1,7 @@
 {
   "catalog_version": 1,
   "title": "R36S PORTS BR STORE",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "ports": [
     {
       "id": "20xx",
@@ -3527,16 +3527,16 @@
       "description": "Central multimídia nativa ARM64 com reprodução de músicas, vídeos, rádio online, gerenciador de arquivos, leitor de PDF e extração de arquivos. Desenvolvido por kaiaum01. Pacote oficial, com atualizador próprio.",
       "category": "multimidia",
       "section": "games",
-      "version": "2.1.9",
+      "version": "3.3.0",
       "cover": "https://r36s-ports-br-covers.james-spanico.workers.dev/covers/kplayer_45980d05.png",
-      "download_url": "https://github.com/kaiaum01/KPlayer/releases/download/v2.1.9/KPlayer-v2.1.9-R36S.zip",
-      "source_page": "https://github.com/kaiaum01/KPlayer/releases/tag/v2.1.9",
+      "download_url": "https://github.com/kaiaum01/KPlayer/releases/download/v3.3.0/KPlayer-v3.3.0-R36S.zip",
+      "source_page": "https://github.com/kaiaum01/KPlayer/releases/tag/v3.3.0",
       "added": "2026-12-02",
       "featured": false,
       "notes": "Mini-player no sistema inteiro é experimental e altera arquivos do sistema. Mantenha desativado se não precisar desse recurso. Desative a integração antes de remover o KPlayer. O ZIP original contém a pasta compartilhada images e documentação; instalação e remoção pela loja ainda não foram testadas no console.",
       "author": "kaiaum01",
-      "sha256": "81f7a8449396aabc95a7183879e20f887e151b4de79244a7618d0150935fc9f0",
-      "size_bytes": 18295617,
+      "sha256": "164a4c0f3242c4c1c38cd6ca5f786f837048ceb2601f26e69111a73fdd250e3c",
+      "size_bytes": 70298595,
       "install_check": [
         "KPlayer.sh",
         "kplayer"
