@@ -1,7 +1,7 @@
 {
   "channel": "official",
-  "status": "published",
-  "enabled": true,
+  "status": "suspended",
+  "enabled": false,
   "app_id": "r36sportsbrstore",
   "version": "0.7.3",
   "url": "https://github.com/JammesPark/R36S-PORTS-BR-STORE/releases/download/v0.7.3/R36S-PORTS-STORE-0.7.3.zip",
@@ -14,9 +14,10 @@
   "package_size": 24267504,
   "package_sha256": "bdad59e0f4b8cd9671edce6b7f3d9574b482a6996ba848e2be3e15abd47e6cf2",
   "min_version": "0.7.2",
-  "notes": "Runtimes do PortMaster com pausa, retomada e segundo plano na Central de Downloads. Correção da leitura de ZIP no ROCKNIX. Faça backup antes de atualizar.",
+  "notes": "Distribuição 0.7.3 suspensa por falha nas transferências. A correção 0.7.4 está em preparação; nenhuma OTA deve ser oferecida até a publicação verificada.",
   "suspended_versions": [
     "0.7.1-beta",
-    "0.7.2-beta"
+    "0.7.2-beta",
+    "0.7.3"
   ]
 }
